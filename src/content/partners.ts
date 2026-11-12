@@ -23,7 +23,7 @@ export const partners: Partner[] = [
       height: 438,
       alt: "Yangon Motorsport Complex (YMC)",
     },
-    logoApproval: { status: "tbc", label: "YMC OK to display logo" },
+    logoApproval: { status: "confirmed", value: true, source: "Ronald, 2026-11-12" },
     about: { status: "tbc", label: "one line about YMC" },
   },
 ];

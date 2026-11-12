@@ -349,8 +349,8 @@ async function video({ src, out }) {
   const grade = "eq=gamma=1.0:saturation=0.95,curves=all='0/0.039 0.5/0.5 1/1',colorbalance=rh=0.02:bh=-0.03,vignette=angle=PI/8";
   await mkdir(path.join(OUT, path.dirname(out)), { recursive: true });
   const encodes = [
-    [`${out}.mp4`, ["-c:v", "libx264", "-preset", "slow", "-crf", "22", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]],
-    [`${out}.webm`, ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "34", "-row-mt", "1"]],
+    [`${out}.mp4`, ["-c:v", "libx264", "-preset", "slow", "-crf", "28", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]],
+    [`${out}.webm`, ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "47", "-row-mt", "1"]],
   ];
   for (const [file, codec] of encodes) {
     const target = path.join(OUT, file);

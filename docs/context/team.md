@@ -10,6 +10,7 @@ Human-readable source of truth for every fact on the site. `src/content/*.ts` mi
 | Positioning | Myanmar's first international professional racing team | Ronald |
 | Competes in | Thailand's circuit racing series | Ronald |
 | Title sponsor | Yangon Motorsport Complex (YMC) | `media/titlesponsor.jpg` |
+| Logo display OK | YMC, FIA and PTRS logos may be shown on the site | Ronald, 2026-11-12 |
 | Team distinction | Only Myanmar professional international racing team with FIA certified drivers | Ronald, 2026-11-12 |
 | Drivers' international debut | Since 2016 ("International debut since 2016") | Ronald, 2026-11-12 |
 | Driver | Zaw Myo Paing ("Z.M. Paing" on the race-suit belt) | Ronald, 2026-11-12 |
@@ -47,7 +48,7 @@ Human-readable source of truth for every fact on the site. `src/content/*.ts` mi
 - [x] Official social links: @bcracingofficial on Facebook, Instagram, TikTok, YouTube (Ronald, 2026-11-12)
 - [ ] Domain name (e.g. bcracing.com / bcracingmm.com) and who owns it
 - [ ] Tagline: is "RACING IS OUR DNA" (from the mockup) the team's line?
-- [ ] One line about YMC for the Partners page, and written OK to display their logo
+- [ ] One line about YMC for the Partners page (logo display OK: Ronald, 2026-11-12)
 - [ ] At least 1–2 real stories for launch (e.g. 2026 season recap) — written or approved by the team
 
 Not needed for v1: partnership/media contact email (no enquiry path at launch).

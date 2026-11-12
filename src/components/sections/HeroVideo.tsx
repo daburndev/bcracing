@@ -33,8 +33,9 @@ export function HeroVideo({ mp4, webm, className }: Props) {
     const start = () => {
       if (cancelled) return;
       for (const [src, type] of [
-        [webm, "video/webm"],
+        // H.264 first: smaller and sharper than our VP9 encode for this footage.
         [mp4, "video/mp4"],
+        [webm, "video/webm"],
       ]) {
         const s = document.createElement("source");
         s.src = src;
