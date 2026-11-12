@@ -34,6 +34,10 @@
     rgb(10 10 10 / 1) 76%
   );
 
+  /* Mobile tile cards: text sits at the bottom (standard) or top (featured). */
+  --bc-scrim-tile-bottom: linear-gradient(180deg, rgb(10 10 10 / 0) 30%, rgb(10 10 10 / 0.88) 100%);
+  --bc-scrim-tile-top: linear-gradient(180deg, rgb(10 10 10 / 0.9) 0%, rgb(10 10 10 / 0) 42%);
+
   color-scheme: dark;
 }
 
@@ -186,6 +190,13 @@
 
 @utility scrim-bottom {
   background-image: var(--bc-scrim-bottom);
+}
+
+@utility scrim-tile-bottom {
+  background-image: var(--bc-scrim-tile-bottom);
+}
+@utility scrim-tile-top {
+  background-image: var(--bc-scrim-tile-top);
 }
 
 /* Sections fade in once when scrolled into view (only when JS runs; see Reveal). */

@@ -27,6 +27,17 @@ function TileVisual({ image, featured }: { image: TileImage; featured: boolean }
           aria-hidden
           className="absolute inset-0 bg-[radial-gradient(closest-side_at_75%_60%,var(--bc-seam),transparent)]"
         />
+        {featured && (
+          // BC monogram behind the driver: grey at rest, original colours on hover / keyboard focus.
+          <Image
+            src="/images/logo/monogram-full.png"
+            alt=""
+            width={800}
+            height={402}
+            sizes="(min-width: 48rem) 720px, 440px"
+            className="absolute top-[30%] right-[-18%] w-[118%] max-w-none opacity-30 grayscale transition-[filter,opacity] duration-700 ease-out-soft group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0 md:top-1/2 md:right-[2%] md:w-[56%] md:max-w-[46rem] md:-translate-y-1/2 lg:right-[4%]"
+          />
+        )}
         <Image
           src={image.src}
           alt=""
@@ -36,7 +47,7 @@ function TileVisual({ image, featured }: { image: TileImage; featured: boolean }
           className={cn(
             "absolute w-auto max-w-none",
             featured
-              ? "top-[8%] right-[-8%] h-[125%] md:top-[7%] md:right-[4%] md:h-[120%] lg:right-[8%]"
+              ? "top-[22%] right-[-10%] h-[100%] md:top-[7%] md:right-[4%] md:h-[120%] lg:right-[8%]"
               : "top-[6%] right-[-4%] h-[300%] md:top-[7%] md:right-[-30%] md:h-[150%] lg:right-[-12%] lg:h-[175%]",
           )}
         />
@@ -82,28 +93,34 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
               href={tile.href}
               className={cn(
                 "group relative flex overflow-hidden bg-bc-bg focus-visible:outline-none",
-                featured ? "min-h-80 items-end md:h-[28rem] md:items-center lg:h-[32rem]" : "min-h-28 items-center md:h-75",
+                featured ? "h-[30rem] items-stretch md:h-[28rem] md:items-center lg:h-[32rem]" : "h-56 items-end md:h-75 md:items-center",
               )}
             >
               <TileVisual image={tile.image} featured={featured} />
-              <div aria-hidden className="absolute inset-0 scrim" />
+              <div aria-hidden className={cn("absolute inset-0 scrim", !featured && "hidden md:block")} />
+              <div
+                aria-hidden
+                className={cn("absolute inset-0 md:hidden", featured ? "scrim-tile-top" : "scrim-tile-bottom")}
+              />
               {!featured && (
-                /* Tablet tiles are narrow, so copy reaches past the scrim's fade: add an even wash. */
-                <div aria-hidden className="absolute inset-0 hidden bg-bc-bg/25 md:block lg:hidden" />
+                /* Standard tiles are narrow (half or third width), so copy reaches past the scrim's fade: add an even wash. */
+                <div aria-hidden className="absolute inset-0 hidden bg-bc-bg/35 md:block" />
               )}
               <div
                 className={cn(
-                  "relative flex w-full items-center justify-between gap-4 px-gutter md:block md:px-gutter-md lg:px-gutter-lg",
-                  featured ? "pt-8 pb-8" : "py-6 md:py-0",
+                  "relative flex w-full justify-between gap-4 px-gutter md:block md:px-gutter-md lg:px-gutter-lg",
+                  featured ? "flex-col pt-8 pb-8" : "items-end pb-6 md:py-0",
                   leftEdge && "2xl:pl-[max(4rem,calc((100vw-90rem)/2+4rem))]",
                 )}
               >
-                <div>
+                <div className={cn(featured && "flex flex-col md:block")}>
                   {kicker && (
                     <p
                       className={cn(
-                        "mb-3 max-w-[34ch] type-micro text-bc-text md:mb-4",
-                        featured && "md:type-label",
+                        "max-w-[34ch] text-bc-text md:mb-4",
+                        featured
+                          ? "order-last mt-4 font-display text-base leading-snug tracking-[0.08em] text-balance uppercase md:mt-0 md:type-label"
+                          : "mb-3 type-micro",
                       )}
                     >
                       <FactText fact={kicker} />
@@ -115,13 +132,13 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
                   <p
                     className={cn(
                       "mt-4 hidden type-body text-bc-text-muted md:line-clamp-3",
-                      featured ? "max-w-[32ch]" : "max-w-[22ch] lg:max-w-[28ch]",
+                      featured ? "max-w-[32ch]" : "max-w-[22ch] lg:max-w-[24ch] 2xl:max-w-[28ch]",
                     )}
                   >
                     {tile.description}
                   </p>
                 </div>
-                <span className="shrink-0 md:mt-6 md:block">
+                <span className={cn("shrink-0 md:mt-6 md:block", featured && "self-start")}>
                   <CircleArrow size="sm" />
                 </span>
               </div>
