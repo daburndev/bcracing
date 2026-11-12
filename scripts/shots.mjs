@@ -75,7 +75,8 @@ try {
     for (const width of WIDTHS) {
       const page = await browser.newPage({ viewport: { width, height: HEIGHT[width] } });
       const res = await page.goto(url, { waitUntil: "networkidle" });
-      if (!res || !res.ok()) throw new Error(`${url} returned ${res?.status()}`);
+      if (!res || res.status() >= 500) throw new Error(`${url} returned ${res?.status()}`);
+      if (res.status() === 404 && width === WIDTHS[0]) console.warn(`note: ${url} is a 404 (capturing the not-found page)`);
       await page.evaluate(() => document.fonts.ready);
       // Scroll through once so scroll-triggered reveals and lazy images run, then return to top.
       await page.evaluate(async () => {

@@ -27,7 +27,7 @@ export const heroSlides: HeroSlide[] = [
 ];
 
 export type TileImage =
-  | { kind: "photo"; src: string; width: number; height: number }
+  | { kind: "photo"; src: string; width: number; height: number; position?: string }
   | { kind: "cutout"; src: string; width: number; height: number }
   | { kind: "placeholder"; description: string };
 
@@ -38,7 +38,7 @@ export const featureTiles: FeatureTile[] = [
     title: ui.nav.team,
     description: "Myanmar's first international professional racing team.",
     href: "/team",
-    image: { kind: "placeholder", description: "crew / garage photo" },
+    image: { kind: "photo", src: "/images/team/team-wide.webp", width: 2048, height: 1024, position: "75% 15%" },
   },
   {
     title: ui.nav.drivers,
@@ -56,7 +56,7 @@ export const featureTiles: FeatureTile[] = [
     title: ui.nav.stories,
     description: "Race reports and news from the team.",
     href: "/stories",
-    // Phase 6: newest published story's cover replaces this.
-    image: { kind: "placeholder", description: "newest story cover" },
+    // Phase 6: the newest published story's cover takes over when one exists.
+    image: { kind: "photo", src: "/images/home/stories-tile.webp", width: 1170, height: 878, position: "60% 15%" },
   },
 ];

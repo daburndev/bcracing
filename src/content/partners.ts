@@ -7,6 +7,8 @@ export type Partner = {
   logo: ImageAsset;
   /** Written OK to display the logo. Until confirmed, production shows the name as text. */
   logoApproval: Fact<true>;
+  /** One line on who they are, for the Partners page. */
+  about: Fact<string>;
 };
 
 /** Mirrors docs/context/team.md. Title partner first. */
@@ -22,5 +24,6 @@ export const partners: Partner[] = [
       alt: "Yangon Motorsport Complex (YMC)",
     },
     logoApproval: { status: "tbc", label: "YMC OK to display logo" },
+    about: { status: "tbc", label: "one line about YMC" },
   },
 ];

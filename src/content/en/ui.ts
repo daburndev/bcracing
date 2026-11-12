@@ -25,6 +25,39 @@ export const ui = {
     pause: "Pause slideshow",
     play: "Play slideshow",
   },
+  pages: {
+    eyebrow: "B.C Racing",
+    team: {
+      intro: (name: string, positioning: string, series: string) => `${name} is ${positioning}, competing in ${series}.`,
+      whoWeAre: "Who we are",
+      people: "The people",
+      next: "Meet our drivers",
+    },
+    drivers: {
+      emptyTitle: "Driver profiles coming soon",
+      emptyBody: "Our driver line-up will be introduced here.",
+      emptyCta: "Discover the team",
+      highlights: "Highlights",
+      number: (n: string) => `No. ${n}`,
+    },
+    racing: {
+      competingIn: (series: string) => `Competing in ${series}.`,
+      series: "The series",
+      car: "The car",
+      season2026: "2026 season",
+      calendar2027: "2027 calendar",
+      next: "Latest stories",
+      results: { round: "Round", circuit: "Circuit", date: "Date", race: "Race", position: "Pos", classPosition: "Class" },
+    },
+    partners: {
+      title: "Title partner",
+      others: "Partners",
+    },
+    notFound: {
+      body: "This page doesn't exist or has moved.",
+      cta: "Back home",
+    },
+  },
   footer: {
     wordmark: "B.C Racing",
     rights: "B.C Racing. All rights reserved.",

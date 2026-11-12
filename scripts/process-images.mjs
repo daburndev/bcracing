@@ -17,6 +17,18 @@ const CAR_CROPS = {
   "car-tile": [380, 600, 1736, 1363],
 };
 
+/**
+ * Other photos: [left, top, right, bottom] in original pixels.
+ * team.JPG: start below the garage nameplate (driver's name, y ≤ 324) and above heads (y ≈ 418).
+ * story.JPG: exclude both clusters of circular seals/emblems (x 134–435 and 1619–1940, y 238–327);
+ *   a centre crop keeps every driver's head, which a crop below the seal row would cut.
+ */
+const PHOTO_CROPS = {
+  "team-wide": ["team.JPG", [0, 336, 2048, 1360]], // 2:1, whole group
+  "team-4x3": ["team.JPG", [230, 336, 1771, 1492]], // mobile hero
+  "story-4x3": ["story.JPG", [440, 230, 1610, 1108]], // podium, seals excluded
+};
+
 const GRADE = {
   photo: { exposure: 0.56, gamma: 1.38, saturation: 0.72, warm: 0.08, vignette: 0.55 },
   portrait: { exposure: 0.9, gamma: 1.08, saturation: 0.88, warm: 0.04, vignette: 0 },
@@ -29,6 +41,9 @@ const JOBS = [
   { type: "driver", src: "driver.PNG", out: "drivers/driver-cutout" },
   { type: "logo", src: "bcracinglogo.png", out: "logo" },
   { type: "plate", src: "titlesponsor.jpg", out: "partners/ymc-plate.png" },
+  { type: "photo", crop: "team-wide", out: "team/team-wide.webp" },
+  { type: "photo", crop: "team-4x3", out: "team/team-4x3.webp" },
+  { type: "photo", crop: "story-4x3", out: "home/stories-tile.webp" },
   { type: "og", crop: "car-hero-wide", out: "og/og-base.jpg" }, // wide crop: car sits right, logo gets clear space
 ];
 
@@ -122,10 +137,24 @@ async function write(img, rel) {
   return file;
 }
 
+function photoExtract(name) {
+  const entry = PHOTO_CROPS[name];
+  if (!entry) throw new Error(`Unknown photo crop: ${name}`);
+  const [src, [left, top, right, bottom]] = entry;
+  if (src === "car.JPG") throw new Error("car.JPG crops must go through CAR_CROPS (forbidden-zone check)");
+  return sharp(path.join(MEDIA, src))
+    .rotate()
+    .extract({ left, top, width: right - left, height: bottom - top });
+}
+
 // --- handlers --------------------------------------------------------------
 
 async function car({ crop, out }) {
   await write(await grade(carExtract(crop), GRADE.photo), out);
+}
+
+async function photo({ crop, out }) {
+  await write(await grade(photoExtract(crop), GRADE.photo), out);
 }
 
 /** Chroma-key the green screen, despill, light grade, trim, export WebP + PNG. */
@@ -280,7 +309,7 @@ async function og({ crop, out }) {
   );
 }
 
-const HANDLERS = { car, driver, logo, plate, og };
+const HANDLERS = { car, photo, driver, logo, plate, og };
 
 await rm(OUT, { recursive: true, force: true });
 for (const job of JOBS) await HANDLERS[job.type](job);

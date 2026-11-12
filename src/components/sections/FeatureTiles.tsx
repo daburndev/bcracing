@@ -37,7 +37,8 @@ function TileVisual({ image }: { image: TileImage }) {
       alt=""
       fill
       sizes="(min-width: 48rem) 50vw, 100vw"
-      className={`object-cover object-right ${ZOOM}`}
+      className={`object-cover ${ZOOM}`}
+      style={{ objectPosition: image.position ?? "right center" }}
     />
   );
 }
@@ -54,6 +55,8 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
           >
             <TileVisual image={tile.image} />
             <div aria-hidden className="absolute inset-0 scrim" />
+            {/* Tablet tiles are narrow, so copy reaches past the scrim's fade: add an even wash. */}
+            <div aria-hidden className="absolute inset-0 hidden bg-bc-bg/25 md:block lg:hidden" />
             <div
               className={cn(
                 "relative flex w-full items-center justify-between px-gutter md:block md:px-gutter-md lg:px-gutter-lg",

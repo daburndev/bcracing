@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { team, teamHero } from "@/content/team";
+import { ui } from "@/content/en/ui";
+import { isPublishable, isVisible } from "@/lib/facts";
+import { Container } from "@/components/ui/Container";
+import { CircleCta } from "@/components/ui/CircleCta";
+import { FactText } from "@/components/ui/FactText";
+import { PageHero } from "@/components/sections/PageHero";
+import { SectionHeader } from "@/components/sections/SectionHeader";
+import { FactsRow } from "@/components/sections/FactsRow";
+
+export const metadata: Metadata = {
+  title: ui.nav.team,
+  description: "B.C Racing — Myanmar's first international professional racing team.",
+};
+
+export default function TeamPage() {
+  const intro =
+    isPublishable(team.name) && isPublishable(team.positioning) && isPublishable(team.competesIn)
+      ? ui.pages.team.intro(team.name.value, team.positioning.value, team.competesIn.value)
+      : null;
+
+  return (
+    <>
+      <PageHero eyebrow={ui.pages.eyebrow} title={ui.nav.team} image={teamHero} />
+
+      <section className="py-20 md:py-28">
+        <Container>
+          <SectionHeader label={ui.pages.team.whoWeAre} />
+          {intro && <p className="max-w-[36ch] type-statement">{intro}</p>}
+          {isVisible(team.statement) && (
+            <div className="mt-10 max-w-[60ch] type-lead text-bc-text-muted">
+              <FactText fact={team.statement} />
+            </div>
+          )}
+        </Container>
+      </section>
+
+      <Container>
+        <FactsRow items={team.facts} />
+      </Container>
+
+      {isVisible(team.people) && (
+        <section className="py-20 md:py-28">
+          <Container>
+            <SectionHeader label={ui.pages.team.people} />
+            <FactText fact={team.people} render={(people) => people.map((p) => p.name).join(", ")} />
+          </Container>
+        </section>
+      )}
+
+      <Container className="py-20 md:py-28">
+        <CircleCta href="/drivers" label={ui.pages.team.next} />
+      </Container>
+    </>
+  );
+}

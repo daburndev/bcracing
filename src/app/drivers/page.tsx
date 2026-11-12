@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { drivers } from "@/content/drivers";
+import { ui } from "@/content/en/ui";
+import { isVisible } from "@/lib/facts";
+import { Container } from "@/components/ui/Container";
+import { PageHero } from "@/components/sections/PageHero";
+import { DriverFeature } from "@/components/sections/DriverFeature";
+import { EmptyState } from "@/components/sections/EmptyState";
+
+export const metadata: Metadata = {
+  title: ui.nav.drivers,
+  description: "The drivers who represent B.C Racing on track.",
+};
+
+export default function DriversPage() {
+  const visible = drivers.filter((d) => isVisible(d.name));
+  const t = ui.pages.drivers;
+
+  return (
+    <>
+      <PageHero eyebrow={ui.pages.eyebrow} title={ui.nav.drivers} placeholder="driver on track / helmet close-up" />
+      <Container className="py-20 md:py-28">
+        {visible.length > 0 ? (
+          <div className="space-y-24 md:space-y-32">
+            {visible.map((driver) => (
+              <DriverFeature key={driver.id} driver={driver} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState title={t.emptyTitle} body={t.emptyBody} cta={{ label: t.emptyCta, href: "/team" }} />
+        )}
+      </Container>
+    </>
+  );
+}

@@ -8,4 +8,11 @@ export type TbcFact = { status: "tbc"; label: string };
 
 export type Fact<T> = ConfirmedFact<T> | ObservedFact<T> | TbcFact;
 
-export type ImageAsset = { src: string; width: number; height: number; alt: string };
+export type ImageAsset = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** CSS object-position when the image is cropped by its frame. */
+  position?: string;
+};

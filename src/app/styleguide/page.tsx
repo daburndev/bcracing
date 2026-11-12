@@ -10,6 +10,10 @@ import { CircleArrow, CircleCta } from "@/components/ui/CircleCta";
 import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
 import { DevBadge } from "@/components/ui/DevBadge";
 import { FactText } from "@/components/ui/FactText";
+import { FactsRow } from "@/components/sections/FactsRow";
+import { SpecTable } from "@/components/sections/SpecTable";
+import { ResultsTable } from "@/components/sections/ResultsTable";
+import { EmptyState } from "@/components/sections/EmptyState";
 import { TokenSwatch } from "./TokenSwatch";
 
 export const metadata: Metadata = {
@@ -51,6 +55,22 @@ const DEMO_FACTS: { status: string; fact: Fact<string> }[] = [
   { status: "confirmed", fact: { status: "confirmed", value: "Confirmed example" } },
   { status: "observed", fact: { status: "observed", value: "Observed example", source: "styleguide" } },
   { status: "tbc", fact: { status: "tbc", label: "example label" } },
+];
+
+// Layout demo only — obviously fake values, never real results or specs.
+const DEMO_STATS = [
+  { label: "Stat A", fact: { status: "confirmed", value: "00" } as Fact<string> },
+  { label: "Stat B", fact: { status: "confirmed", value: "XX" } as Fact<string> },
+  { label: "Stat C", fact: { status: "observed", value: "YY", source: "styleguide" } as Fact<string> },
+  { label: "Stat D", fact: { status: "tbc", label: "stat D" } as Fact<string> },
+];
+const DEMO_SPEC = [
+  { label: "Row A", fact: { status: "confirmed", value: "Demo value" } as Fact<string> },
+  { label: "Row B", fact: { status: "tbc", label: "row B" } as Fact<string> },
+];
+const DEMO_RESULTS = [
+  { round: "R0", circuit: "Demo Circuit", date: "00 Xxx", race: "Race 1", position: "P0", classPosition: "C0" },
+  { round: "R0", circuit: "Demo Circuit", date: "00 Xxx", race: "Race 2", position: "P0" },
 ];
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -151,6 +171,17 @@ export default function StyleguidePage() {
           <PhotoPlaceholder description="16:9 story cover" className="aspect-video" />
         </div>
         <PhotoPlaceholder description="mobile tile row, 104px" className="mt-px h-26 max-w-sm" />
+      </Section>
+
+      <Section title="Data (demo values)">
+        <FactsRow items={DEMO_STATS} />
+        <div className="mt-12">
+          <SpecTable rows={DEMO_SPEC} />
+        </div>
+        <div className="mt-12">
+          <ResultsTable results={DEMO_RESULTS} />
+        </div>
+        <EmptyState title="Empty state title" body="One line explaining what will appear here." cta={{ label: "Example link", href: "/" }} />
       </Section>
 
       <Section title="Facts and badges">
