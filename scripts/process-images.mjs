@@ -3,6 +3,7 @@
 // Rules: docs/context/assets.md. car.JPG: nothing above y = 460 may ever be output (royal tribute billboard).
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import sharp from "sharp";
 
 const MEDIA = "media";
@@ -44,6 +45,7 @@ const JOBS = [
   { type: "photo", crop: "team-wide", out: "team/team-wide.webp" },
   { type: "photo", crop: "team-4x3", out: "team/team-4x3.webp" },
   { type: "photo", crop: "story-4x3", out: "home/stories-tile.webp" },
+  { type: "video", src: "hero.gif", out: "home/hero" },
   { type: "og", crop: "car-hero-wide", out: "og/og-base.jpg" }, // wide crop: car sits right, logo gets clear space
 ];
 
@@ -325,7 +327,32 @@ async function storyCovers() {
   }
 }
 
-const HANDLERS = { car, photo, driver, logo, plate, og };
+/**
+ * Hero video: media/hero.gif → graded MP4 (H.264) + WebM (VP9), no audio, native size.
+ * Needs ffmpeg on PATH (dev machine only; outputs are committed). The grade mirrors GRADE.photo.
+ * Every frame was reviewed: no royal imagery (see decisions.md, 2026-11-12).
+ */
+async function video({ src, out }) {
+  const input = path.join(MEDIA, src);
+  const which = spawnSync("ffmpeg", ["-version"], { stdio: "ignore" });
+  if (which.error || which.status !== 0) throw new Error("video: ffmpeg not found on PATH (brew install ffmpeg)");
+  const grade = "eq=gamma=0.85:saturation=0.76,curves=all='0/0.039 0.5/0.27 1/0.74',colorbalance=rh=0.04:bh=-0.05,vignette=angle=PI/5";
+  await mkdir(path.join(OUT, path.dirname(out)), { recursive: true });
+  const encodes = [
+    [`${out}.mp4`, ["-c:v", "libx264", "-preset", "slow", "-crf", "22", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]],
+    [`${out}.webm`, ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "34", "-row-mt", "1"]],
+  ];
+  for (const [file, codec] of encodes) {
+    const target = path.join(OUT, file);
+    const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", "-i", input, "-vf", grade, ...codec, "-an", target], {
+      stdio: "inherit",
+    });
+    if (r.status !== 0) throw new Error(`video: ffmpeg failed for ${file}`);
+    console.log(target);
+  }
+}
+
+const HANDLERS = { car, photo, driver, logo, plate, og, video };
 
 await rm(OUT, { recursive: true, force: true });
 for (const job of JOBS) await HANDLERS[job.type](job);

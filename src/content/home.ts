@@ -7,6 +7,8 @@ export type HeroSlide = {
   id: string;
   /** Wide crop for ≥ md, square crop for mobile. */
   image: { wide: ImageAsset; square: ImageAsset };
+  /** Optional muted background loop; fades in over the still once the page has loaded. */
+  video?: { mp4: string; webm: string };
   headline: string;
   /** Team tagline once confirmed; `taglineFallback` (confirmed positioning) renders until then. */
   tagline: Fact<string>;
@@ -21,6 +23,7 @@ export const heroSlides: HeroSlide[] = [
       wide: { src: "/images/home/hero-wide.webp", width: 1720, height: 737, alt: "Race car on track" },
       square: { src: "/images/home/hero-square.webp", width: 1016, height: 1016, alt: "Race car on track" },
     },
+    video: { mp4: "/images/home/hero.mp4", webm: "/images/home/hero.webm" },
     headline: "B.C Racing",
     tagline: { status: "tbc", label: 'tagline — "Racing is our DNA"?' },
     taglineFallback: "Myanmar's first international racing team",

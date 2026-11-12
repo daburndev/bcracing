@@ -4,6 +4,7 @@ import { isPublishable } from "@/lib/facts";
 import { Container } from "@/components/ui/Container";
 import { CircleCta } from "@/components/ui/CircleCta";
 import { DevBadge } from "@/components/ui/DevBadge";
+import { HeroVideo } from "./HeroVideo";
 
 type Props = {
   slide: Slide;
@@ -48,6 +49,13 @@ export function HeroSlide({ slide, first }: Props) {
           className="absolute inset-x-0 top-0 h-[78%] w-full object-cover md:h-full md:object-[70%_50%]"
         />
       </picture>
+      {slide.video && (
+        <HeroVideo
+          mp4={slide.video.mp4}
+          webm={slide.video.webm}
+          className="absolute inset-x-0 top-0 h-[78%] w-full md:h-full"
+        />
+      )}
       <div aria-hidden className="absolute inset-0 scrim-bottom md:hidden" />
       <div aria-hidden className="absolute inset-0 hidden scrim md:block" />
 
