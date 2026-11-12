@@ -26,7 +26,7 @@ export default function TimelinePage() {
   const statItems = (
     [
       ["seasons", stats.seasons],
-      ["races", stats.races],
+      ["events", stats.events],
       ["podiums", stats.podiums],
       ["wins", stats.wins],
       ["championships", stats.championships],

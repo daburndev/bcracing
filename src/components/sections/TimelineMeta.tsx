@@ -25,6 +25,7 @@ export function TimelineResult({ entry }: { entry: TimelineEntry }) {
     entry.series,
     entry.carClass,
     entry.circuit,
+    entry.country,
   ].filter(Boolean);
   if (parts.length === 0) return null;
   return <p className="type-label text-bc-text">{parts.join(" · ")}</p>;

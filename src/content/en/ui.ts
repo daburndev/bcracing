@@ -73,7 +73,7 @@ export const ui = {
       emptyBody: "Milestones and results will appear here.",
       subject: { team: "Team", driver: "Driver" },
       type: { milestone: "Milestone", result: "Result", championship: "Championship" },
-      stats: { seasons: "Seasons", races: "Races", podiums: "Podiums", wins: "Wins", championships: "Titles" },
+      stats: { seasons: "Seasons", events: "Events", podiums: "Podiums", wins: "Wins", championships: "Titles" },
       readStory: "Read the story",
       position: "Pos",
       classPosition: "Class",

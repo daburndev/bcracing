@@ -35,7 +35,7 @@ export function timelineStats(entries = getTimeline()) {
   const years = confirmed.map((e) => Number(e.date?.slice(0, 4))).filter(Boolean);
   return {
     seasons: years.length ? new Set(years).size : 0,
-    races: results.length,
+    events: results.length,
     podiums: results.filter((e) => pos(e) <= 3).length,
     wins: results.filter((e) => pos(e) === 1).length,
     championships: confirmed.filter((e) => e.type === "championship").length,

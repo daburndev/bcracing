@@ -22,8 +22,8 @@ export function ResultsTable({ results }: { results: RaceResult[] }) {
           {results.map((r) => (
             <tr key={`${r.round}-${r.race}`} className="border-b border-bc-line type-body text-bc-text">
               <td className="py-4 pr-6">{r.round}</td>
-              <td className="py-4 pr-6">{r.circuit}</td>
-              <td className="py-4 pr-6 text-bc-text-muted">{r.date}</td>
+              <td className="py-4 pr-6">{r.circuit ?? "—"}</td>
+              <td className="py-4 pr-6 text-bc-text-muted">{r.date ?? "—"}</td>
               <td className="py-4 pr-6">{r.race}</td>
               <td className="py-4 pr-6">{r.position}</td>
               <td className="py-4">{r.classPosition ?? "—"}</td>
@@ -35,10 +35,10 @@ export function ResultsTable({ results }: { results: RaceResult[] }) {
         {results.map((r) => (
           <li key={`${r.round}-${r.race}`} className="border-b border-bc-line py-5">
             <p className="type-label text-bc-grey-400">
-              {L.round} {r.round} · {r.date}
+              {[r.round, r.date].filter(Boolean).join(" · ")}
             </p>
             <p className="mt-2 type-body text-bc-text">
-              {r.circuit} — {r.race}
+              {[r.circuit, r.race].filter(Boolean).join(" — ")}
             </p>
             <p className="mt-2 flex gap-6 type-body text-bc-text-muted">
               <span>

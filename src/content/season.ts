@@ -2,8 +2,8 @@ import type { Fact } from "@/content/types";
 
 export type RaceResult = {
   round: string;
-  circuit: string;
-  date: string;
+  circuit?: string;
+  date?: string;
   race: string;
   position: string;
   classPosition?: string;
@@ -25,6 +25,14 @@ export const season = {
       "Backed by PTG, the 2026 season ran seven races across three weekends, with the finale at the Songkhla Grand Prix street circuit.",
     source: "Public info, Nov 2026 (team.md → Series background)",
   } as Fact<string>,
-  results2026: { status: "tbc", label: "2026 results per race" } as Fact<RaceResult[]>,
+  /** Real results only (Ronald, 2026-11-12). Add rounds as they are confirmed. */
+  results2026: {
+    status: "confirmed",
+    value: [
+      { round: "Race 4", race: "Siam Group N", position: "P5" },
+      { round: "Race 5", race: "Siam Group N", position: "P3" },
+    ],
+    source: "Ronald, 2026-11-12 (results list)",
+  } as Fact<RaceResult[]>,
   calendar2027: { status: "tbc", label: "2027 calendar (dates + circuits)" } as Fact<CalendarRound[]>,
 };
