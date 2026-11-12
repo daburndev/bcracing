@@ -14,6 +14,7 @@ Human-readable source of truth for every fact on the site. `src/content/*.ts` mi
 | Team distinction | Only Myanmar professional international racing team with FIA certified drivers | Ronald, 2026-11-12 |
 | Drivers' international debut | Since 2016 ("International debut since 2016") | Ronald, 2026-11-12 |
 | Driver | Zaw Myo Paing ("Z.M. Paing" on the race-suit belt) | Ronald, 2026-11-12 |
+| Founder | Zaw Myo Paing — founder of B.C Racing and its driver | Ronald, 2026-11-12 |
 | Series | PT Maxnitron Racing Series (PTRS) | Ronald, 2026-11-12 (supplied the PTRS logo for the Racing Programme card) |
 | Social accounts | @bcracingofficial on Facebook, Instagram, TikTok and YouTube | Ronald, 2026-11-12 |
 
@@ -26,6 +27,15 @@ Human-readable source of truth for every fact on the site. `src/content/*.ts` mi
 | Driver nationality | Myanmar flag on race-suit belt | `media/driver.PNG` |
 | Driver kit | Sparco race suit, Maxnitron chest patch | `media/driver.PNG` |
 | Possible partners on car | Voltronic (most prominent), others small/illegible | `media/car.JPG` |
+
+## Timeline (team + driver career)
+Mirrors `src/content/timeline.ts`. One row per entry; only **Confirmed** rows are published. Real results only, with a source.
+| Date | Team / Driver | Type | Entry | Result | Status | Source |
+|---|---|---|---|---|---|---|
+| 2016 | Driver | Milestone | International debut (Zaw Myo Paing) | — | Confirmed | Ronald, 2026-11-12 |
+| TBC | Team | Milestone | B.C Racing founded by Zaw Myo Paing | — | TBC: year | — |
+| 2026 | Team | Milestone | Competing in the PT Maxnitron Racing Series | — | Observed (year) | PTRS signage in 2026 media |
+| 2026 | Team | Result | Race results by round | TBC | TBC | — |
 
 ## Series background (public info, Nov 2026)
 - PTRS is backed by PTG (PT / Maxnitron fuel & lubricants brand).

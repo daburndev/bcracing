@@ -27,7 +27,11 @@ export const team = {
       fact: { status: "observed", value: "96", source: "windscreen 'N96', media/car.JPG" } as Fact<string>,
     },
   ],
-  people: { status: "tbc", label: "team principal / key people" } as Fact<{ name: string; role: string }[]>,
+  people: {
+    status: "confirmed",
+    value: [{ name: "Zaw Myo Paing", role: "Founder & driver" }],
+    source: "Ronald, 2026-11-12",
+  } as Fact<{ name: string; role: string }[]>,
 };
 
 export const teamHero = {

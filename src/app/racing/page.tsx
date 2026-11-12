@@ -7,6 +7,7 @@ import { car } from "@/content/car";
 import { season } from "@/content/season";
 import { ui } from "@/content/en/ui";
 import { isPublishable, isVisible, show } from "@/lib/facts";
+import { getTimeline } from "@/lib/timeline";
 import { Container } from "@/components/ui/Container";
 import { CircleCta } from "@/components/ui/CircleCta";
 import { FactText } from "@/components/ui/FactText";
@@ -106,7 +107,8 @@ export default function RacingPage() {
         </section>
       )}
 
-      <Container className="border-t border-bc-line py-20 md:py-28">
+      <Container className="flex flex-wrap gap-x-12 gap-y-8 border-t border-bc-line py-20 md:py-28">
+        {getTimeline().length > 0 && <CircleCta href="/racing/timeline" label={ui.pages.timeline.fromRacing} />}
         <CircleCta href="/stories" label={t.next} />
       </Container>
     </>

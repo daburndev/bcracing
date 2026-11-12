@@ -32,6 +32,13 @@ export function TeamJsonLd() {
       ? { memberOf: { "@type": "SportsOrganization", name: season.series.value } }
       : {}),
     ...(athletes.length ? { athlete: athletes } : {}),
+    ...(isPublishable(team.people)
+      ? {
+          founder: team.people.value
+            .filter((p) => /founder/i.test(p.role))
+            .map((p) => ({ "@type": "Person", name: p.name })),
+        }
+      : {}),
     ...(sponsors.length ? { sponsor: sponsors } : {}),
     ...(sameAs.length ? { sameAs } : {}),
   };

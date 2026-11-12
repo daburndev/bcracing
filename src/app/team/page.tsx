@@ -51,7 +51,19 @@ export default function TeamPage() {
         <section className="py-20 md:py-28">
           <Container>
             <SectionHeader label={ui.pages.team.people} />
-            <FactText fact={team.people} render={(people) => people.map((p) => p.name).join(", ")} />
+            <FactText
+              fact={team.people}
+              render={(people) => (
+                <ul className="grid gap-px bg-bc-line sm:grid-cols-2 lg:grid-cols-3">
+                  {people.map((p) => (
+                    <li key={p.name} className="bg-bc-bg py-6 pr-6">
+                      <p className="type-title">{p.name}</p>
+                      <p className="mt-2 type-label text-bc-text-muted">{p.role}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            />
           </Container>
         </section>
       )}

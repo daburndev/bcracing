@@ -6,6 +6,9 @@ import { FeatureTiles } from "@/components/sections/FeatureTiles";
 import { PartnersStrip } from "@/components/sections/PartnersStrip";
 import { Reveal } from "@/components/ui/Reveal";
 import { TeamJsonLd } from "@/components/seo/TeamJsonLd";
+import { TimelineTeaser } from "@/components/sections/TimelineTeaser";
+import { isDev } from "@/lib/env";
+import { MIN_LANDING_HIGHLIGHTS, timelineHighlights } from "@/lib/timeline";
 
 /** The Latest Stories tile shows the newest story's cover when it has one. */
 function withNewestCover(tiles: FeatureTile[]): FeatureTile[] {
@@ -19,6 +22,7 @@ function withNewestCover(tiles: FeatureTile[]): FeatureTile[] {
 }
 
 export default function Home() {
+  const highlights = timelineHighlights();
   return (
     <>
       <TeamJsonLd />
@@ -29,6 +33,11 @@ export default function Home() {
           <FeatureTiles tiles={withNewestCover(featureTiles)} />
         </Reveal>
       </div>
+      {(isDev || highlights.length >= MIN_LANDING_HIGHLIGHTS) && (
+        <Reveal>
+          <TimelineTeaser entries={highlights} />
+        </Reveal>
+      )}
       <Reveal>
         <PartnersStrip partners={partners} />
       </Reveal>
