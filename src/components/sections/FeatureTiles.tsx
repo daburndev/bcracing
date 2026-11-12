@@ -114,25 +114,6 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
                 )}
               >
                 <div>
-                  {tile.logos && tile.logos.length > 0 && (
-                    <ul className="mb-4 flex items-center gap-4 md:mb-5">
-                      {tile.logos.map((logo) => (
-                        <li key={logo.src}>
-                          <Image
-                            src={logo.src}
-                            alt={logo.alt}
-                            width={logo.width}
-                            height={logo.height}
-                            sizes="120px"
-                            className={cn(
-                              "w-auto",
-                              logo.treatment === "screen" ? "h-6 mix-blend-screen md:h-7" : "h-8 md:h-9",
-                            )}
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
                   <h2 className={cn("type-title", featured ? "max-w-[12ch] md:max-w-none" : "max-w-[12ch] md:max-w-[10ch]")}>
                     {tile.title}
                   </h2>
@@ -156,6 +137,25 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
                   )}
                   {tile.description && (
                     <p className="mt-3 hidden max-w-[34ch] type-micro text-bc-text md:line-clamp-3">{tile.description}</p>
+                  )}
+                  {tile.logos && tile.logos.length > 0 && (
+                    <ul className="mt-4 flex items-center gap-3">
+                      {tile.logos.map((logo) => (
+                        <li key={logo.src}>
+                          <Image
+                            src={logo.src}
+                            alt={logo.alt}
+                            width={logo.width}
+                            height={logo.height}
+                            sizes="120px"
+                            className={cn(
+                              "w-auto",
+                              logo.treatment === "screen" ? "h-4 mix-blend-screen md:h-5" : "h-6 md:h-7",
+                            )}
+                          />
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </div>
                 <span className={cn("shrink-0 md:mt-6 md:block", featured && "self-start")}>

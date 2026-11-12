@@ -84,3 +84,4 @@ Status: **Proposed** (waiting for Ronald) → **Decided** / **Superseded**. Clau
 | 2026-11-12 | `src/styles/tokens.ts` mirrors `--bc-bg` for metadata/manifest (the only hex outside globals.css) | Claude — theme-color and manifest need literal colours | Proposed |
 | 2026-11-12 | The Team tile has no description line (desktop/tablet); tile descriptions are now optional | Ronald — the FIA line above the title carries the message | Decided |
 | 2026-11-12 | Tile text order: title → (driver name) → small line(s) below; all tile small lines and descriptions use Syncopate micro caps in white (mobile drivers debut line stays larger). PTRS/FIA logos stay above the Racing Programme title | Ronald | Decided |
+| 2026-11-12 | PTRS/FIA logos on the Racing Programme tile moved below the text and made smaller (PTRS 16/20px, FIA plate 24/28px tall) | Ronald | Decided |
