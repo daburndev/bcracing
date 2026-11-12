@@ -11,8 +11,6 @@ export type HeroSlide = {
   video?: { mp4: string; webm: string };
   /** Optional bold display line above the tagline (v1 shows none: the logo carries the name). */
   headline?: string;
-  /** Word of the headline set in the Myanmar flag bands (approved exception). */
-  headlineFlagWord?: string;
   /** Prefix read by search engines and screen readers only, so the h1 still names the team. */
   srPrefix?: string;
   /** Team tagline once confirmed; `taglineFallback` (confirmed positioning) renders until then. */
@@ -32,7 +30,6 @@ export const heroSlides: HeroSlide[] = [
     },
     video: { mp4: "/images/home/hero.mp4", webm: "/images/home/hero.webm" },
     headline: "Myanmar on the grid", // Ronald, 2026-11-12
-    headlineFlagWord: "Myanmar",
     srPrefix: "B.C Racing — ",
     tagline: { status: "tbc", label: 'tagline — "Racing is our DNA"?' },
     taglineFallback: "Myanmar's first international racing team",
