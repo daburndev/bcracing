@@ -3,7 +3,7 @@ import { isDev } from "@/lib/env";
 import { cn } from "@/lib/cn";
 
 type Props = {
-  kind: "observed" | "tbc";
+  kind: "observed" | "tbc" | "draft";
   /** What's missing, shown as "TBC: <label>". */
   label?: string;
   className?: string;
@@ -13,7 +13,7 @@ type Props = {
 /** Dashed outline + tiny label around unconfirmed content. Renders nothing in production. */
 export function DevBadge({ kind, label, className, children }: Props) {
   if (!isDev) return null;
-  const text = kind === "observed" ? "Observed" : `TBC${label ? `: ${label}` : ""}`;
+  const text = kind === "observed" ? "Observed" : kind === "draft" ? "Draft — dev only" : `TBC${label ? `: ${label}` : ""}`;
   return (
     <span
       className={cn("inline-block outline-1 outline-offset-2 outline-bc-grey-400 outline-dashed", className)}

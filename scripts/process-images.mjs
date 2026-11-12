@@ -1,7 +1,7 @@
 // Generates every web image in public/images/ from the originals in media/ (never modified).
 // Usage: npm run images   — re-runnable; output is fully reproduced each run.
 // Rules: docs/context/assets.md. car.JPG: nothing above y = 460 may ever be output (royal tribute billboard).
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -309,7 +309,24 @@ async function og({ crop, out }) {
   );
 }
 
+/** Story covers: media/stories/<slug>.(jpg|png) → public/images/stories/<slug>.webp, graded, 16:9 centre crop. */
+async function storyCovers() {
+  const dir = path.join(MEDIA, "stories");
+  let files = [];
+  try {
+    files = (await readdir(dir)).filter((f) => /\.(jpe?g|png|webp)$/i.test(f));
+  } catch {
+    return; // no covers yet
+  }
+  for (const f of files) {
+    const img = sharp(path.join(dir, f)).rotate().resize(1600, 900, { fit: "cover", position: "attention" });
+    const graded = await grade(sharp(await img.toBuffer()), GRADE.photo);
+    await write(graded, `stories/${f.replace(/\.[^.]+$/, "").toLowerCase()}.webp`);
+  }
+}
+
 const HANDLERS = { car, photo, driver, logo, plate, og };
 
 await rm(OUT, { recursive: true, force: true });
 for (const job of JOBS) await HANDLERS[job.type](job);
+await storyCovers();

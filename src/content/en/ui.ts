@@ -53,6 +53,15 @@ export const ui = {
       title: "Title partner",
       others: "Partners",
     },
+    stories: {
+      emptyTitle: "No stories yet",
+      emptyBody: "Race reports and team news will appear here.",
+      emptyCta: "Discover the team",
+      followCta: (network: string) => `Follow us on ${network}`,
+      all: "All stories",
+      newer: "Newer story",
+      older: "Older story",
+    },
     notFound: {
       body: "This page doesn't exist or has moved.",
       cta: "Back home",

@@ -1,16 +1,28 @@
-import { heroSlides, featureTiles } from "@/content/home";
+import { heroSlides, featureTiles, type FeatureTile } from "@/content/home";
 import { partners } from "@/content/partners";
+import { getStories } from "@/lib/stories";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { FeatureTiles } from "@/components/sections/FeatureTiles";
 import { PartnersStrip } from "@/components/sections/PartnersStrip";
 import { Reveal } from "@/components/ui/Reveal";
+
+/** The Latest Stories tile shows the newest story's cover when it has one. */
+function withNewestCover(tiles: FeatureTile[]): FeatureTile[] {
+  const newest = getStories()[0]?.meta;
+  if (!newest?.cover) return tiles;
+  return tiles.map((t) =>
+    t.href === "/stories"
+      ? { ...t, image: { kind: "photo", src: newest.cover!, width: 1600, height: 900, position: "center" } }
+      : t,
+  );
+}
 
 export default function Home() {
   return (
     <>
       <HeroCarousel slides={heroSlides} />
       <Reveal>
-        <FeatureTiles tiles={featureTiles} />
+        <FeatureTiles tiles={withNewestCover(featureTiles)} />
       </Reveal>
       <Reveal>
         <PartnersStrip partners={partners} />

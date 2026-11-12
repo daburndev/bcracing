@@ -23,6 +23,12 @@ const montserrat = Montserrat({
   preload: false,
 });
 
+/**
+ * Every route must be fully static (v1 has no request-time rendering). Build fails if a
+ * route reads request data; unknown story slugs resolve before streaming, so they get a real 404.
+ */
+export const ensureStatic = "navigation";
+
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: { default: `${siteMeta.name} — ${siteMeta.description.replace(/\.$/, "")}`, template: `%s — ${siteMeta.name}` },
