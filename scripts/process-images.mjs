@@ -31,7 +31,7 @@ const PHOTO_CROPS = {
 };
 
 const GRADE = {
-  photo: { exposure: 0.56, gamma: 1.38, saturation: 0.72, warm: 0.08, vignette: 0.55 },
+  photo: { exposure: 0.95, gamma: 1.02, saturation: 0.92, warm: 0.05, vignette: 0.22 },
   portrait: { exposure: 0.9, gamma: 1.08, saturation: 0.88, warm: 0.04, vignette: 0 },
 };
 
@@ -346,7 +346,7 @@ async function video({ src, out }) {
   const input = path.join(MEDIA, src);
   const which = spawnSync("ffmpeg", ["-version"], { stdio: "ignore" });
   if (which.error || which.status !== 0) throw new Error("video: ffmpeg not found on PATH (brew install ffmpeg)");
-  const grade = "eq=gamma=0.85:saturation=0.76,curves=all='0/0.039 0.5/0.27 1/0.74',colorbalance=rh=0.04:bh=-0.05,vignette=angle=PI/5";
+  const grade = "eq=gamma=1.0:saturation=0.95,curves=all='0/0.039 0.5/0.5 1/1',colorbalance=rh=0.02:bh=-0.03,vignette=angle=PI/8";
   await mkdir(path.join(OUT, path.dirname(out)), { recursive: true });
   const encodes = [
     [`${out}.mp4`, ["-c:v", "libx264", "-preset", "slow", "-crf", "22", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]],

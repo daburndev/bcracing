@@ -10,6 +10,7 @@
   --bc-surface: #121213; /* raised band */
   --bc-seam: #141414; /* 1–2px seams between image tiles */
   --bc-line: #484848; /* hairlines, decorative only */
+  --bc-lift: #2a2a2b; /* soft spotlight behind cut-out portraits */
   --bc-grey-500: #626260; /* inactive indicators, disabled UI — not text */
   --bc-grey-400: #8c8c8c; /* small meta text, captions */
   --bc-text-muted: #c4c4c4; /* body copy */
@@ -21,20 +22,20 @@
      text stays near #3A3A3A on the real (bright, daytime) photos. */
   --bc-scrim: linear-gradient(
     90deg,
-    rgb(10 10 10 / 0.9) 0%,
-    rgb(10 10 10 / 0.75) 45%,
-    rgb(10 10 10 / 0) 80%
+    rgb(10 10 10 / 0.85) 0%,
+    rgb(10 10 10 / 0.6) 38%,
+    rgb(10 10 10 / 0) 65%
   );
 
   /* Mobile hero: photo on top, fading into --bc-bg where the text sits. */
   /* Full-height hero: footage stays visible up top, text sits on the darkened lower third. */
   --bc-scrim-bottom: linear-gradient(
     180deg,
-    rgb(10 10 10 / 0.35) 0%,
-    rgb(10 10 10 / 0) 22%,
-    rgb(10 10 10 / 0) 40%,
-    rgb(10 10 10 / 0.75) 72%,
-    rgb(10 10 10 / 0.95) 100%
+    rgb(10 10 10 / 0.2) 0%,
+    rgb(10 10 10 / 0) 18%,
+    rgb(10 10 10 / 0) 45%,
+    rgb(10 10 10 / 0.7) 75%,
+    rgb(10 10 10 / 0.92) 100%
   );
 
   /* Mobile tile cards: text sits at the bottom (standard) or top (featured). */

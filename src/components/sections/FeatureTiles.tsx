@@ -25,7 +25,7 @@ function TileVisual({ image, featured }: { image: TileImage; featured: boolean }
       <div className={`absolute inset-0 bg-bc-surface ${ZOOM}`}>
         <div
           aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(closest-side_at_75%_60%,var(--bc-seam),transparent)]"
+          className="absolute inset-0 bg-[radial-gradient(closest-side_at_72%_55%,var(--bc-lift),transparent)]"
         />
         {featured && (
           // BC monogram behind the driver: grey at rest, original colours on hover / keyboard focus.
@@ -35,7 +35,7 @@ function TileVisual({ image, featured }: { image: TileImage; featured: boolean }
             width={800}
             height={402}
             sizes="(min-width: 48rem) 720px, 440px"
-            className="absolute top-[40%] right-[-18%] w-[118%] max-w-none opacity-30 grayscale transition-[filter,opacity] duration-700 ease-out-soft group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0 md:top-1/2 md:right-[2%] md:w-[56%] md:max-w-[46rem] md:-translate-y-1/2 lg:right-[4%]"
+            className="absolute top-[40%] right-[-18%] w-[118%] max-w-none opacity-50 grayscale transition-[filter,opacity] duration-700 ease-out-soft group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0 md:top-1/2 md:right-[2%] md:w-[56%] md:max-w-[46rem] md:-translate-y-1/2 lg:right-[4%]"
           />
         )}
         <Image
@@ -104,7 +104,7 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
               />
               {!featured && (
                 /* Standard tiles are narrow (half or third width), so copy reaches past the scrim's fade: add an even wash. */
-                <div aria-hidden className="absolute inset-0 hidden bg-bc-bg/35 md:block" />
+                <div aria-hidden className="absolute inset-0 hidden bg-bc-bg/10 md:block" />
               )}
               <div
                 className={cn(

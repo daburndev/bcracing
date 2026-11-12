@@ -84,6 +84,8 @@ try {
           window.scrollTo(0, y);
           await new Promise((r) => setTimeout(r, 60));
         }
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        await new Promise((r) => setTimeout(r, 400)); // let the last reveals fire
         window.scrollTo(0, 0);
       });
       await page.waitForLoadState("networkidle");
