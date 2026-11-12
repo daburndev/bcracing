@@ -75,6 +75,12 @@ export const ui = {
       type: { milestone: "Milestone", result: "Result", championship: "Championship" },
       stats: { seasons: "Seasons", events: "Events", podiums: "Podiums", wins: "Wins", championships: "Titles" },
       readStory: "Read the story",
+      summary: (events: number, podiums: number, titles: number) =>
+        [`${events} events`, `${podiums} podiums`, titles ? `${titles} ${titles === 1 ? "title" : "titles"}` : ""]
+          .filter(Boolean)
+          .join(" · "),
+      noEvents: "No events",
+      swipe: "Swipe through the years",
       position: "Pos",
       classPosition: "Class",
     },

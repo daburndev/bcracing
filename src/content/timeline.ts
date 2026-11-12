@@ -10,6 +10,8 @@ export type TimelineEntry = {
   subject: TimelineSubject;
   type: TimelineType;
   title: string;
+  /** Shorter name for the landing track, when the title is long. */
+  shortTitle?: string;
   summary?: string;
   series?: string;
   circuit?: string;
@@ -145,6 +147,7 @@ export const timeline: TimelineEntry[] = [
     subject: "team",
     type: "result",
     title: "PT Maxnitron Racing Series — Race 4",
+    shortTitle: "PTRS Race 4",
     result: { position: "P5" },
     country: "Thailand",
     series: "PTRS",
@@ -158,6 +161,7 @@ export const timeline: TimelineEntry[] = [
     subject: "team",
     type: "result",
     title: "PT Maxnitron Racing Series — Race 5",
+    shortTitle: "PTRS Race 5",
     result: { position: "P3" },
     country: "Thailand",
     series: "PTRS",

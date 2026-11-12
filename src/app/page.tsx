@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { TeamJsonLd } from "@/components/seo/TeamJsonLd";
 import { TimelineTeaser } from "@/components/sections/TimelineTeaser";
 import { isDev } from "@/lib/env";
-import { MIN_LANDING_HIGHLIGHTS, timelineHighlights } from "@/lib/timeline";
+import { MIN_LANDING_YEARS, timelineStats, timelineYears } from "@/lib/timeline";
 
 /** The Latest Stories tile shows the newest story's cover when it has one. */
 function withNewestCover(tiles: FeatureTile[]): FeatureTile[] {
@@ -22,7 +22,11 @@ function withNewestCover(tiles: FeatureTile[]): FeatureTile[] {
 }
 
 export default function Home() {
-  const highlights = timelineHighlights();
+  const tiles = withNewestCover(featureTiles);
+  const lead = tiles.filter((t) => t.featured);
+  const rest = tiles.filter((t) => !t.featured);
+  const years = timelineYears();
+  const showJourney = isDev || years.length >= MIN_LANDING_YEARS;
   return (
     <>
       <TeamJsonLd />
@@ -30,14 +34,17 @@ export default function Home() {
       {/* Scroll-cue target; kept outside Reveal so its fade-in offset can't shift the landing point. */}
       <div id="explore" className="scroll-mt-header">
         <Reveal>
-          <FeatureTiles tiles={withNewestCover(featureTiles)} />
+          <FeatureTiles tiles={lead} />
         </Reveal>
       </div>
-      {(isDev || highlights.length >= MIN_LANDING_HIGHLIGHTS) && (
+      {showJourney && (
         <Reveal>
-          <TimelineTeaser entries={highlights} />
+          <TimelineTeaser years={years} stats={timelineStats()} />
         </Reveal>
       )}
+      <Reveal>
+        <FeatureTiles tiles={rest} />
+      </Reveal>
       <Reveal>
         <PartnersStrip partners={partners} />
       </Reveal>
