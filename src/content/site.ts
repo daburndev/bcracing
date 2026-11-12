@@ -25,6 +25,8 @@ export const socials: Social[] = [
 
 export const siteMeta = {
   name: "B.C Racing",
+  /** Default document title (homepage). */
+  title: "B.C Racing — Myanmar's first international professional racing team",
   /** Confirmed positioning (team.md). */
   description: "Myanmar's first international professional racing team.",
 };

@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Montserrat, Syncopate } from "next/font/google";
 import { siteMeta } from "@/content/site";
 import { ui } from "@/content/en/ui";
 import { siteUrl } from "@/lib/env";
+import { pageMetadata } from "@/lib/seo";
+import { tokens } from "@/styles/tokens";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "@/styles/globals.css";
@@ -29,12 +31,16 @@ const montserrat = Montserrat({
  */
 export const ensureStatic = "navigation";
 
+export const viewport: Viewport = {
+  themeColor: tokens.bg,
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
+  ...pageMetadata({ description: siteMeta.description, path: "/" }),
   metadataBase: siteUrl,
-  title: { default: `${siteMeta.name} — ${siteMeta.description.replace(/\.$/, "")}`, template: `%s — ${siteMeta.name}` },
-  description: siteMeta.description,
+  title: { default: siteMeta.title, template: `%s — ${siteMeta.name}` },
   applicationName: siteMeta.name,
-  openGraph: { type: "website", siteName: siteMeta.name, locale: "en_US" },
   icons: {
     icon: [
       { url: "/images/logo/favicon.ico", sizes: "48x48" },

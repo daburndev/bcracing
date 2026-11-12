@@ -63,6 +63,7 @@ export const ui = {
       older: "Older story",
     },
     notFound: {
+      title: "Page not found",
       body: "This page doesn't exist or has moved.",
       cta: "Back home",
     },

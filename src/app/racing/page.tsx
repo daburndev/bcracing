@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { heroSlides } from "@/content/home";
 import { team } from "@/content/team";
@@ -14,10 +15,11 @@ import { SectionHeader } from "@/components/sections/SectionHeader";
 import { SpecTable } from "@/components/sections/SpecTable";
 import { ResultsTable } from "@/components/sections/ResultsTable";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: ui.nav.racing,
-  description: "B.C Racing's programme in Thailand's circuit racing series.",
-};
+  description: "B.C Racing's programme in the PT Maxnitron Racing Series (PTRS), Thailand's circuit racing series.",
+  path: "/racing",
+});
 
 const SECTION = "py-20 md:py-28";
 

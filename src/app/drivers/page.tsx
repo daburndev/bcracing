@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { drivers, driversDebut } from "@/content/drivers";
 import { ui } from "@/content/en/ui";
 import { isVisible } from "@/lib/facts";
@@ -8,10 +9,11 @@ import { PageHero } from "@/components/sections/PageHero";
 import { DriverFeature } from "@/components/sections/DriverFeature";
 import { EmptyState } from "@/components/sections/EmptyState";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: ui.nav.drivers,
-  description: "The drivers who represent B.C Racing on track.",
-};
+  description: "The drivers who represent B.C Racing on track. International debut since 2016.",
+  path: "/drivers",
+});
 
 export default function DriversPage() {
   const visible = drivers.filter((d) => isVisible(d.name));

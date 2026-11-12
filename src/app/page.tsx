@@ -5,6 +5,7 @@ import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { FeatureTiles } from "@/components/sections/FeatureTiles";
 import { PartnersStrip } from "@/components/sections/PartnersStrip";
 import { Reveal } from "@/components/ui/Reveal";
+import { TeamJsonLd } from "@/components/seo/TeamJsonLd";
 
 /** The Latest Stories tile shows the newest story's cover when it has one. */
 function withNewestCover(tiles: FeatureTile[]): FeatureTile[] {
@@ -20,6 +21,7 @@ function withNewestCover(tiles: FeatureTile[]): FeatureTile[] {
 export default function Home() {
   return (
     <>
+      <TeamJsonLd />
       <HeroCarousel slides={heroSlides} />
       <Reveal>
         <FeatureTiles tiles={withNewestCover(featureTiles)} />

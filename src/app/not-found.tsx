@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { ui } from "@/content/en/ui";
 import { Container } from "@/components/ui/Container";
 import { CircleCta } from "@/components/ui/CircleCta";
+
+export const metadata: Metadata = {
+  title: ui.pages.notFound.title,
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   const t = ui.pages.notFound;

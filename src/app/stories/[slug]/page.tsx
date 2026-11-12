@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { evaluate } from "next-mdx-remote-client/rsc";
 import { formatDate, getNeighbours, getStories, getStory } from "@/lib/stories";
+import { pageMetadata } from "@/lib/seo";
 import { ui } from "@/content/en/ui";
 import { mdxComponents } from "@/components/mdx/components";
 import { Container } from "@/components/ui/Container";
@@ -27,7 +28,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/stories/[slug]">): Promise<Metadata> {
   const story = getStory((await params).slug);
   if (!story) return {};
-  return { title: story.meta.title, description: story.meta.excerpt };
+  const { meta } = story;
+  return pageMetadata({
+    title: meta.title,
+    description: meta.excerpt,
+    path: `/stories/${meta.slug}`,
+    type: "article",
+    image: meta.cover ? { url: meta.cover, width: 1600, height: 900, alt: meta.coverAlt ?? meta.title } : undefined,
+  });
 }
 
 export default async function StoryPage({ params }: PageProps<"/stories/[slug]">) {

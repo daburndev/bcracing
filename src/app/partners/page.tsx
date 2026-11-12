@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { partners, type Partner } from "@/content/partners";
 import { ui } from "@/content/en/ui";
@@ -9,10 +10,11 @@ import { FactText } from "@/components/ui/FactText";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: ui.nav.partners,
   description: "The partners behind B.C Racing, led by title partner Yangon Motorsport Complex.",
-};
+  path: "/partners",
+});
 
 function Mark({ partner, large }: { partner: Partner; large?: boolean }) {
   if (isVisible(partner.logoApproval)) {

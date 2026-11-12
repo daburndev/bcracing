@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getStories } from "@/lib/stories";
 import { socials } from "@/content/site";
 import { ui } from "@/content/en/ui";
@@ -7,10 +8,11 @@ import { PageHero } from "@/components/sections/PageHero";
 import { StoryCard } from "@/components/sections/StoryCard";
 import { EmptyState } from "@/components/sections/EmptyState";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: ui.nav.stories,
   description: "Race reports and news from B.C Racing.",
-};
+  path: "/stories",
+});
 
 const hero = {
   src: "/images/home/stories-tile.webp",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { team, teamHero } from "@/content/team";
 import { ui } from "@/content/en/ui";
 import { isPublishable, isVisible } from "@/lib/facts";
@@ -9,10 +10,11 @@ import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { FactsRow } from "@/components/sections/FactsRow";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: ui.nav.team,
-  description: "B.C Racing — Myanmar's first international professional racing team.",
-};
+  description: "Myanmar's first international professional racing team, with FIA certified drivers.",
+  path: "/team",
+});
 
 export default function TeamPage() {
   const intro =
