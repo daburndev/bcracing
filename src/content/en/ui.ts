@@ -80,7 +80,9 @@ export const ui = {
           .filter(Boolean)
           .join(" · "),
       noEvents: "No events",
-      swipe: "Swipe through the years",
+      swipe: "Our journey by year — swipe to explore",
+      pause: "Pause timeline",
+      play: "Play timeline",
       position: "Pos",
       classPosition: "Class",
     },

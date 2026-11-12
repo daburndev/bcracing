@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { CircleCta } from "@/components/ui/CircleCta";
 import { DevBadge } from "@/components/ui/DevBadge";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { TimelineRail } from "./TimelineRail";
 
 const t = ui.pages.timeline;
 
@@ -83,11 +84,11 @@ export function TimelineTeaser({ years, stats }: { years: TimelineYear[]; stats:
         </div>
       </Container>
 
-      {/* Rail: scrolls sideways below lg, fits the container from lg. */}
-      <div className="overflow-x-auto overscroll-x-contain [scrollbar-width:none] lg:overflow-visible [&::-webkit-scrollbar]:hidden" tabIndex={0} aria-label={t.swipe}>
-        <ol className="mx-auto flex w-max snap-x snap-mandatory px-gutter pt-3 md:px-gutter-md lg:w-full lg:max-w-site lg:px-gutter-lg">
+      {/* Rail: drifts and swipes below lg (TimelineRail), fits the container from lg. */}
+      <TimelineRail footer={<div className="md:hidden"><CircleCta href="/racing/timeline" label={t.cta} /></div>}>
+        <ol className="mx-auto flex w-max px-gutter pt-3 md:px-gutter-md lg:w-full lg:max-w-site lg:px-gutter-lg">
           {years.map(({ year, items, gapBefore }) => (
-            <li key={year} className="flex shrink-0 snap-start scroll-ml-gutter lg:min-w-0 lg:flex-1 lg:shrink">
+            <li key={year} className="flex shrink-0 lg:min-w-0 lg:flex-1 lg:shrink">
               {gapBefore && (
                 <div aria-label={`${gapBefore.from}–${gapBefore.to}: ${t.noEvents}`} className="relative w-14 shrink-0 border-t border-dashed border-bc-grey-500 lg:w-16">
                   <span className="absolute top-3 left-0 type-micro text-bc-grey-500">
@@ -108,11 +109,8 @@ export function TimelineTeaser({ years, stats }: { years: TimelineYear[]; stats:
             </li>
           ))}
         </ol>
-      </div>
+      </TimelineRail>
 
-      <Container className="mt-10 md:hidden">
-        <CircleCta href="/racing/timeline" label={t.cta} />
-      </Container>
     </section>
   );
 }
