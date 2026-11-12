@@ -41,12 +41,12 @@ export function HeroSlide({ slide, first }: Props) {
   return (
     <div className="relative h-full">
       <picture>
-        <source media="(min-width: 48rem)" srcSet={wideSet} />
+        <source media="(min-width: 48rem) and (min-aspect-ratio: 1/1)" srcSet={wideSet} />
         <source srcSet={squareSet} />
         <img
           {...img}
           alt={img.alt}
-          className="absolute inset-x-0 top-0 h-[78%] w-full object-cover md:h-full md:object-[70%_50%]"
+          className="absolute inset-0 size-full object-cover object-[60%_50%] landscape:md:object-[70%_50%]"
         />
       </picture>
       {slide.video && (
@@ -55,14 +55,15 @@ export function HeroSlide({ slide, first }: Props) {
           webm={slide.video.webm}
           // 1px shorter than the still underneath, so its first frame never counts as a new,
           // larger LCP candidate (the still stays LCP). The edge sits under the dark fade.
-          className="absolute inset-x-0 top-0 h-[calc(78%-1px)] w-full md:h-[calc(100%-1px)]"
+          className="absolute inset-x-0 top-0 h-[calc(100%-1px)] w-full"
         />
       )}
-      <div aria-hidden className="absolute inset-0 scrim-bottom md:hidden" />
-      <div aria-hidden className="absolute inset-0 hidden scrim md:block" />
+      {/* Bottom fade carries the text everywhere; landscape screens add the left scrim. */}
+      <div aria-hidden className="absolute inset-0 scrim-bottom" />
+      <div aria-hidden className="absolute inset-0 hidden scrim landscape:md:block" />
 
       {/* --hero-controls: room reserved for carousel indicators (set by CarouselControls). */}
-      <div className="absolute inset-x-0 bottom-0 pb-14 md:inset-y-0 md:flex md:items-center md:pb-[var(--hero-controls,0px)]">
+      <div className="absolute inset-x-0 bottom-0 pb-36 md:pb-[calc(max(9rem,18svh)+var(--hero-controls,0px))]">
         <Container>
           {slide.headline && (
             <p className={`mb-1 type-display ${enter}`}>{slide.headline}</p>

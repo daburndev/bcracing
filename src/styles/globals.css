@@ -27,11 +27,14 @@
   );
 
   /* Mobile hero: photo on top, fading into --bc-bg where the text sits. */
+  /* Full-height hero: footage stays visible up top, text sits on the darkened lower third. */
   --bc-scrim-bottom: linear-gradient(
     180deg,
-    rgb(10 10 10 / 0) 30%,
-    rgb(10 10 10 / 0.85) 58%,
-    rgb(10 10 10 / 1) 76%
+    rgb(10 10 10 / 0.35) 0%,
+    rgb(10 10 10 / 0) 22%,
+    rgb(10 10 10 / 0) 40%,
+    rgb(10 10 10 / 0.75) 72%,
+    rgb(10 10 10 / 0.95) 100%
   );
 
   /* Mobile tile cards: text sits at the bottom (standard) or top (featured). */
@@ -69,6 +72,16 @@
 
   --animate-menu-in: menu-in 600ms var(--ease-out-soft) both;
   --animate-hero-in: hero-in 600ms var(--ease-out-soft) both;
+  --animate-scroll-cue: scroll-cue 2.4s var(--ease-out-soft) infinite;
+  @keyframes scroll-cue {
+    0% {
+      transform: translateY(-100%);
+    }
+    60%,
+    100% {
+      transform: translateY(100%);
+    }
+  }
   @keyframes hero-in {
     from {
       opacity: 0;
@@ -252,6 +265,12 @@
   ::selection {
     background-color: var(--bc-text);
     color: var(--bc-bg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

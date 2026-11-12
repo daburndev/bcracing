@@ -19,6 +19,8 @@ export const ui = {
   },
   home: {
     heroLabel: "Featured",
+    scroll: "Scroll",
+    scrollAria: "Scroll to the next section",
     partners: "Partners",
     slideOf: (n: number, total: number) => `${n} of ${total}`,
     goToSlide: (n: number) => `Show slide ${n}`,

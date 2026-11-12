@@ -23,9 +23,12 @@ export default function Home() {
     <>
       <TeamJsonLd />
       <HeroCarousel slides={heroSlides} />
-      <Reveal>
-        <FeatureTiles tiles={withNewestCover(featureTiles)} />
-      </Reveal>
+      {/* Scroll-cue target; kept outside Reveal so its fade-in offset can't shift the landing point. */}
+      <div id="explore" className="scroll-mt-header">
+        <Reveal>
+          <FeatureTiles tiles={withNewestCover(featureTiles)} />
+        </Reveal>
+      </div>
       <Reveal>
         <PartnersStrip partners={partners} />
       </Reveal>

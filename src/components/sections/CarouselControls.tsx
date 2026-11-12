@@ -9,14 +9,14 @@ const AUTOPLAY_MS = 6000;
 
 const labels = ui.home;
 
-type Props = { className: string; count: number; children: ReactNode };
+type Props = { className: string; count: number; children: ReactNode; cue?: ReactNode };
 
 /**
  * Crossfading carousel around server-rendered slides. Autoplay 6s; pauses on hover
  * and focus; a pause button satisfies WCAG 2.2.2; no autoplay with reduced motion;
  * swipe on touch; inactive slides are inert.
  */
-export function CarouselControls({ className, count, children }: Props) {
+export function CarouselControls({ className, count, children, cue }: Props) {
   const slides = Children.toArray(children);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -107,6 +107,7 @@ export function CarouselControls({ className, count, children }: Props) {
           {playing ? <Pause size={14} strokeWidth={1.5} aria-hidden /> : <Play size={14} strokeWidth={1.5} aria-hidden />}
         </button>
       </div>
+      {cue}
     </section>
   );
 }

@@ -53,7 +53,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${syncopate.variable} ${montserrat.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${syncopate.variable} ${montserrat.variable}`}
+      // Lets Next turn smooth scrolling off during route changes.
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         {/* Marks JS as available before paint so Reveal can hide-then-fade without a flash. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
