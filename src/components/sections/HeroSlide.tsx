@@ -68,14 +68,20 @@ export function HeroSlide({ slide, first }: Props) {
           {slide.headline && (
             <p className={`mb-1 type-display ${enter}`}>{slide.headline}</p>
           )}
-          <Heading className={`type-subdisplay md:max-w-[60%] lg:max-w-[min(36rem,50%)] ${enter}`}>
+          <Heading
+            className={
+              slide.showTagline === false
+                ? "sr-only"
+                : `type-subdisplay md:max-w-[60%] lg:max-w-[min(36rem,50%)] ${enter}`
+            }
+          >
             {slide.srPrefix && <span className="sr-only">{slide.srPrefix}</span>}
             {tagline}
           </Heading>
-          {!isPublishable(slide.tagline) && (
+          {slide.showTagline !== false && !isPublishable(slide.tagline) && (
             <DevBadge kind="tbc" label="tagline — showing positioning line" className="mt-2" />
           )}
-          <div className={`mt-8 md:mt-10 ${enter}`} style={{ animationDelay: "120ms" }}>
+          <div className={`${slide.showTagline === false ? "" : "mt-8 md:mt-10"} ${enter}`} style={{ animationDelay: "120ms" }}>
             <CircleCta href={slide.cta.href} label={slide.cta.label} />
           </div>
         </Container>

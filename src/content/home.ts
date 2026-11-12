@@ -16,6 +16,8 @@ export type HeroSlide = {
   /** Team tagline once confirmed; `taglineFallback` (confirmed positioning) renders until then. */
   tagline: Fact<string>;
   taglineFallback: string;
+  /** Show the tagline on screen. When false it stays in the h1 for search engines and screen readers only. */
+  showTagline?: boolean;
   cta: { label: string; href: string };
 };
 
@@ -30,6 +32,7 @@ export const heroSlides: HeroSlide[] = [
     srPrefix: "B.C Racing — ",
     tagline: { status: "tbc", label: 'tagline — "Racing is our DNA"?' },
     taglineFallback: "Myanmar's first international racing team",
+    showTagline: false, // Ronald, 2026-11-12: footage + CTA only
     cta: { label: "Discover our racing programme", href: "/racing" },
   },
 ];
