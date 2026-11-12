@@ -133,7 +133,21 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
                           : "type-micro",
                       )}
                     >
-                      <FactText fact={kicker} />
+                      <FactText
+                        fact={kicker}
+                        render={(text) => {
+                          const hl = tile.kickerHighlight;
+                          const i = hl ? text.toLowerCase().indexOf(hl.toLowerCase()) : -1;
+                          if (!hl || i < 0) return text;
+                          return (
+                            <>
+                              {text.slice(0, i)}
+                              <span className="text-logo-gradient">{text.slice(i, i + hl.length)}</span>
+                              {text.slice(i + hl.length)}
+                            </>
+                          );
+                        }}
+                      />
                     </p>
                   )}
                   {tile.description && (

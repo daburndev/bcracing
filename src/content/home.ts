@@ -51,6 +51,8 @@ export type FeatureTile = {
   image: TileImage;
   /** Small label above the title (a confirmed fact). */
   kicker?: Fact<string>;
+  /** Part of the kicker shown in the logo gradient (approved exception for "since 2016"). */
+  kickerHighlight?: string;
   /** Line under the title, e.g. the driver's name. */
   subtitle?: Fact<string>;
   /** Full-width lead tile with room for the portrait. */
@@ -67,6 +69,7 @@ export const featureTiles: FeatureTile[] = [
     href: "/drivers",
     image: { kind: "cutout", src: "/images/drivers/driver-cutout.webp", width: 782, height: 1094 },
     kicker: driversDebut,
+    kickerHighlight: "since 2016",
     subtitle: drivers[0]?.name,
     featured: true,
   },
