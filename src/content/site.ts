@@ -3,9 +3,10 @@ import { ui } from "@/content/en/ui";
 
 export type NavItem = { label: string; href: string };
 
+/** Display order for header, mobile menu and footer. Our Drivers leads (Ronald, 2026-11-12). */
 export const nav: NavItem[] = [
-  { label: ui.nav.team, href: "/team" },
   { label: ui.nav.drivers, href: "/drivers" },
+  { label: ui.nav.team, href: "/team" },
   { label: ui.nav.racing, href: "/racing" },
   { label: ui.nav.stories, href: "/stories" },
   { label: ui.nav.partners, href: "/partners" },
