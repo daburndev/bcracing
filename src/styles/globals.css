@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/*
+ * B.C Racing design tokens — the only place hex values live.
+ * Source: docs/context/brand-design.md (mockup wins on conflict).
+ */
+:root {
+  --bc-bg: #0a0a0a; /* page + header */
+  --bc-bg-deep: #070807; /* footer */
+  --bc-surface: #121213; /* raised band */
+  --bc-seam: #141414; /* 1–2px seams between image tiles */
+  --bc-line: #484848; /* hairlines, decorative only */
+  --bc-grey-500: #626260; /* inactive indicators, disabled UI — not text */
+  --bc-grey-400: #8c8c8c; /* small meta text, captions */
+  --bc-text-muted: #c4c4c4; /* body copy */
+  --bc-text: #f8f8f8; /* headlines, nav, buttons, icons */
+  --bc-yellow: #f9c318; /* logo, footer wordmark, focus ring — nothing else */
+  --bc-yellow-deep: #a88020; /* logo gradient only */
+
+  --bc-scrim: linear-gradient(
+    90deg,
+    rgb(10 10 10 / 0.88) 0%,
+    rgb(10 10 10 / 0.55) 40%,
+    rgb(10 10 10 / 0) 70%
+  );
+
+  color-scheme: dark;
+}
+
+@theme {
+  /* Drop Tailwind's default palette so only brand colors exist as utilities. */
+  --color-*: initial;
+
+  --breakpoint-3xl: 120rem; /* 1920 review width */
+  --container-site: 90rem; /* 1440 max width */
+  --spacing-header: 4rem; /* 64 mobile */
+  --spacing-header-lg: 4.5rem; /* 72 desktop */
+  --spacing-gutter: 1.5rem; /* 24 mobile */
+  --spacing-gutter-md: 2rem; /* 32 tablet */
+  --spacing-gutter-lg: 4rem; /* 64 desktop */
+
+  /* Fluid type: mobile value at 375px → desktop value at 1440px. */
+  --text-display: clamp(2.125rem, 1.4648rem + 2.8169vw, 4rem); /* 34 → 64 */
+  --text-subdisplay: clamp(1.25rem, 0.8099rem + 1.8779vw, 2.5rem); /* 20 → 40 */
+  --text-title: clamp(1.125rem, 0.9049rem + 0.939vw, 1.75rem); /* 18 → 28 */
+  --text-stat: clamp(1.75rem, 1.4859rem + 1.1268vw, 2.5rem); /* 28 → 40 */
+  --text-body: clamp(0.875rem, 0.853rem + 0.0939vw, 0.9375rem); /* 14 → 15 */
+  --text-label: 0.75rem; /* 12 */
+  --text-label-wide: clamp(0.75rem, 0.728rem + 0.0939vw, 0.8125rem); /* 12 → 13 */
+  --text-micro: 0.6875rem; /* 11 */
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bc-bg: var(--bc-bg);
+  --color-bc-bg-deep: var(--bc-bg-deep);
+  --color-bc-surface: var(--bc-surface);
+  --color-bc-seam: var(--bc-seam);
+  --color-bc-line: var(--bc-line);
+  --color-bc-grey-500: var(--bc-grey-500);
+  --color-bc-grey-400: var(--bc-grey-400);
+  --color-bc-text-muted: var(--bc-text-muted);
+  --color-bc-text: var(--bc-text);
+  --color-bc-yellow: var(--bc-yellow);
+
+  --font-display: var(--font-syncopate), "Arial", sans-serif;
+  --font-body: var(--font-montserrat), "Helvetica Neue", "Arial", sans-serif;
+}
+
+/* Type roles. Syncopate is all-caps UI only; Montserrat for anything readable. */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+@utility type-subdisplay {
+  font-family: var(--font-display);
+  font-size: var(--text-subdisplay);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+@utility type-title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+@utility type-stat {
+  font-family: var(--font-display);
+  font-size: var(--text-stat);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+@utility type-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.55;
+}
+@utility type-label {
+  font-family: var(--font-display);
+  font-size: var(--text-label);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+@utility type-label-wide {
+  font-family: var(--font-display);
+  font-size: var(--text-label-wide);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+}
+@utility type-micro {
+  font-family: var(--font-display);
+  font-size: var(--text-micro);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Left-side darkening on photos that carry text. */
+@utility scrim {
+  background-image: var(--bc-scrim);
+}
+
+/* Keyboard focus ring — one of the three permitted uses of yellow. */
+@utility focus-ring {
+  outline: 2px solid var(--bc-yellow);
+  outline-offset: 3px;
+}
+
+@layer base {
+  body {
+    background-color: var(--bc-bg);
+    color: var(--bc-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bc-yellow);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--bc-text);
+    color: var(--bc-bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
