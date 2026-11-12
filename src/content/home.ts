@@ -1,5 +1,7 @@
 import type { Fact, ImageAsset } from "@/content/types";
 import { ui } from "@/content/en/ui";
+import { team } from "@/content/team";
+import { driversDebut } from "@/content/drivers";
 
 export type HeroSlide = {
   id: string;
@@ -31,20 +33,33 @@ export type TileImage =
   | { kind: "cutout"; src: string; width: number; height: number }
   | { kind: "placeholder"; description: string };
 
-export type FeatureTile = { title: string; description: string; href: string; image: TileImage };
+export type FeatureTile = {
+  title: string;
+  description: string;
+  href: string;
+  image: TileImage;
+  /** Small label above the title (a confirmed fact). */
+  kicker?: Fact<string>;
+  /** Full-width lead tile with room for the portrait. */
+  featured?: boolean;
+};
 
+/** Order = display order. Our Drivers leads (Ronald, 2026-11-12). */
 export const featureTiles: FeatureTile[] = [
-  {
-    title: ui.nav.team,
-    description: "Myanmar's first international professional racing team.",
-    href: "/team",
-    image: { kind: "photo", src: "/images/team/team-wide.webp", width: 2048, height: 1024, position: "75% 15%" },
-  },
   {
     title: ui.nav.drivers,
     description: "The drivers who represent B.C Racing on track.",
     href: "/drivers",
     image: { kind: "cutout", src: "/images/drivers/driver-cutout.webp", width: 782, height: 1094 },
+    kicker: driversDebut,
+    featured: true,
+  },
+  {
+    title: ui.nav.team,
+    description: "Myanmar's first international professional racing team.",
+    href: "/team",
+    image: { kind: "photo", src: "/images/team/team-wide.webp", width: 2048, height: 1024, position: "75% 0%" },
+    kicker: team.distinction,
   },
   {
     title: ui.nav.racing,

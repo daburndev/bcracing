@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { drivers } from "@/content/drivers";
+import { drivers, driversDebut } from "@/content/drivers";
 import { ui } from "@/content/en/ui";
 import { isVisible } from "@/lib/facts";
+import { FactText } from "@/components/ui/FactText";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/sections/PageHero";
 import { DriverFeature } from "@/components/sections/DriverFeature";
@@ -20,6 +21,11 @@ export default function DriversPage() {
     <>
       <PageHero eyebrow={ui.pages.eyebrow} title={ui.nav.drivers} placeholder="driver on track / helmet close-up" />
       <Container className="py-20 md:py-28">
+        {isVisible(driversDebut) && (
+          <p className="mb-14 type-label text-bc-text-muted md:mb-20">
+            <FactText fact={driversDebut} />
+          </p>
+        )}
         {visible.length > 0 ? (
           <div className="space-y-24 md:space-y-32">
             {visible.map((driver) => (

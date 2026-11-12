@@ -12,6 +12,13 @@ export type Driver = {
   portrait: ImageAsset;
 };
 
+/** Drivers as a group (team.md → Confirmed). */
+export const driversDebut: Fact<string> = {
+  status: "confirmed",
+  value: "International debut since 2016",
+  source: "Ronald, 2026-11-12",
+};
+
 /** Mirrors docs/context/team.md. A driver only renders once their name is confirmed. */
 export const drivers: Driver[] = [
   {

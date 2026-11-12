@@ -10,6 +10,8 @@ Human-readable source of truth for every fact on the site. `src/content/*.ts` mi
 | Positioning | Myanmar's first international professional racing team | Ronald |
 | Competes in | Thailand's circuit racing series | Ronald |
 | Title sponsor | Yangon Motorsport Complex (YMC) | `media/titlesponsor.jpg` |
+| Team distinction | Only Myanmar professional international racing team with FIA certified drivers | Ronald, 2026-11-12 |
+| Drivers' international debut | Since 2016 ("International debut since 2016") | Ronald, 2026-11-12 |
 
 ## Observed (confirm before publishing)
 | Fact | What we see | Where |

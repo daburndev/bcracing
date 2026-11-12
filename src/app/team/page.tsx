@@ -28,6 +28,11 @@ export default function TeamPage() {
         <Container>
           <SectionHeader label={ui.pages.team.whoWeAre} />
           {intro && <p className="max-w-[36ch] type-statement">{intro}</p>}
+          {isVisible(team.distinction) && (
+            <p className="mt-8 max-w-[48ch] type-label text-bc-text-muted">
+              <FactText fact={team.distinction} />
+            </p>
+          )}
           {isVisible(team.statement) && (
             <div className="mt-10 max-w-[60ch] type-lead text-bc-text-muted">
               <FactText fact={team.statement} />

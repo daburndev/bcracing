@@ -9,6 +9,11 @@ export const team = {
     source: "Ronald",
   } as Fact<string>,
   competesIn: { status: "confirmed", value: "Thailand's circuit racing series", source: "Ronald" } as Fact<string>,
+  distinction: {
+    status: "confirmed",
+    value: "Only Myanmar professional international racing team with FIA certified drivers",
+    source: "Ronald, 2026-11-12",
+  } as Fact<string>,
   statement: { status: "tbc", label: "team story / mission in the team's own words" } as Fact<string>,
   facts: [
     { label: "Founded", fact: { status: "tbc", label: "founding year" } as Fact<string> },
