@@ -33,8 +33,7 @@
 
   --breakpoint-3xl: 120rem; /* 1920 review width */
   --container-site: 90rem; /* 1440 max width */
-  --spacing-header: 4rem; /* 64 mobile */
-  --spacing-header-lg: 4.5rem; /* 72 desktop */
+  --spacing-header: 4.5rem; /* 72 at every width — mockup mobile header measures ~74px */
   --spacing-gutter: 1.5rem; /* 24 mobile */
   --spacing-gutter-md: 2rem; /* 32 tablet */
   --spacing-gutter-lg: 4rem; /* 64 desktop */
@@ -50,6 +49,14 @@
   --text-micro: 0.6875rem; /* 11 */
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-menu-in: menu-in 600ms var(--ease-out-soft) both;
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
 }
 
 @theme inline {

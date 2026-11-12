@@ -74,7 +74,7 @@ export default function StyleguidePage() {
   if (!isDev) notFound();
 
   return (
-    <main>
+    <div>
       <Container className="py-16">
         <p className="type-label text-bc-grey-400">B.C Racing · dev only</p>
         <h1 className="mt-4 type-display">Styleguide</h1>
@@ -172,6 +172,6 @@ export default function StyleguidePage() {
         </div>
         <Caption>Production builds render confirmed facts only; badges never ship.</Caption>
       </Section>
-    </main>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 export default function Home() {
   return (
-    <main>
+    <div>
       <h1>B.C Racing</h1>
-    </main>
+    </div>
   );
 }

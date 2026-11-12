@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   agentRules: false,
   // Keeps the dev badge out of `npm run shots` screenshots.
   devIndicators: false,
+  // Inlined at build so the footer © year needs no runtime clock (keeps every page fully static).
+  env: { BUILD_YEAR: String(new Date().getFullYear()) },
   turbopack: {
     rules: {
       "*.css": {
