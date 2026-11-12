@@ -29,6 +29,7 @@ export const heroSlides: HeroSlide[] = [
       square: { src: "/images/home/hero-square.webp", width: 1016, height: 1016, alt: "Race car on track" },
     },
     video: { mp4: "/images/home/hero.mp4", webm: "/images/home/hero.webm" },
+    headline: "Myanmar on the grid", // Ronald, 2026-11-12
     srPrefix: "B.C Racing — ",
     tagline: { status: "tbc", label: 'tagline — "Racing is our DNA"?' },
     taglineFallback: "Myanmar's first international racing team",

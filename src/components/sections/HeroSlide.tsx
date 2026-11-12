@@ -66,7 +66,7 @@ export function HeroSlide({ slide, first }: Props) {
       <div className="absolute inset-x-0 bottom-0 pb-36 md:pb-[calc(max(9rem,18svh)+var(--hero-controls,0px))]">
         <Container>
           {slide.headline && (
-            <p className={`mb-1 type-display ${enter}`}>{slide.headline}</p>
+            <p className={`max-w-[14ch] type-display text-balance ${enter}`}>{slide.headline}</p>
           )}
           <Heading
             className={
@@ -81,7 +81,10 @@ export function HeroSlide({ slide, first }: Props) {
           {slide.showTagline !== false && !isPublishable(slide.tagline) && (
             <DevBadge kind="tbc" label="tagline — showing positioning line" className="mt-2" />
           )}
-          <div className={`${slide.showTagline === false ? "" : "mt-8 md:mt-10"} ${enter}`} style={{ animationDelay: "120ms" }}>
+          <div
+            className={`${slide.showTagline === false && !slide.headline ? "" : "mt-8 md:mt-10"} ${enter}`}
+            style={{ animationDelay: "120ms" }}
+          >
             <CircleCta href={slide.cta.href} label={slide.cta.label} />
           </div>
         </Container>

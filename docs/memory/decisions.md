@@ -91,3 +91,4 @@ Status: **Proposed** (waiting for Ronald) → **Decided** / **Superseded**. Clau
 | 2026-11-12 | OK to display YMC, FIA and PTRS logos — YMC logo now replaces the text name on the Partners strip and `/partners`; FIA/PTRS on the Racing Programme tile no longer pending | Ronald, 2026-11-12; `team.md` → Confirmed | Decided |
 | 2026-11-12 | Hero video re-encoded smaller (MP4 CRF 28 → 0.63 MB, WebM CRF 47 → 0.77 MB); MP4 offered first | Claude — brighter grade had pushed the files to 1.7 / 3.0 MB | Proposed |
 | 2026-11-12 | Hero shows no tagline on screen (footage + CTA + scroll cue); the line stays in a visually hidden h1 ("B.C Racing — Myanmar's first international racing team") for SEO and screen readers | Ronald | Decided |
+| 2026-11-12 | Hero headline "MYANMAR ON THE GRID" (Syncopate 700 display, stacked on two lines at every width) above the CTA; hidden h1 unchanged | Ronald chose option A from Claude's shortlist | Decided |
