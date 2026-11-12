@@ -1,0 +1,31 @@
+# Decision log
+
+Append-only. One row per decision: date · decision · why (and who). If a decision is reversed, add a new row that supersedes it and mark the old one **Superseded** — never delete rows.
+Status: **Proposed** (waiting for Ronald) → **Decided** / **Superseded**. Claude Code may add **Proposed** rows; only Ronald turns them into **Decided**.
+
+| Date | Decision | Why / who | Status |
+|---|---|---|---|
+| 2026-11-12 | Project memory system: `CLAUDE.md` (instructions) + `docs/context/` (facts & specs) + `docs/memory/` (decisions & progress) | Every session starts from the same source of truth; nothing lives only in chat | Decided |
+| 2026-11-12 | Design direction: Ferrari-style restraint — near-monochrome, full-bleed photography, one accent | Ronald's brief: clean, minimal, global motorsport brand feel | Decided |
+| 2026-11-12 | B.C Yellow `#F9C318` is the single accent; never yellow text on light backgrounds | Sampled from logo; fails contrast on white (1.6:1) | Superseded (yellow = logo only, see below) |
+| 2026-11-12 | Stack: Next.js App Router + TypeScript + Tailwind + Vercel, content in typed data files, no CMS in v1 | Ronald's usual stack; no CMS needed yet. Default — Ronald can override | Decided |
+| 2026-11-12 | Fonts: Archivo Expanded (display) + Inter (body) | Echoed the logo wordmark | Superseded (Syncopate + Montserrat) |
+| 2026-11-12 | Single-page landing with anchor nav | Fast to ship | Superseded (hub + separate pages) |
+| 2026-11-12 | EN at launch, routes structured for `/my` and `/th` | Bilingual audience without delaying launch | Superseded (English first, see below) |
+| 2026-11-12 | Primary conversion = partner/sponsor enquiry | Sponsorship funds the team | Superseded (no enquiry path in v1) |
+| 2026-11-12 | Crop royal tribute billboard out of all uses of `car.JPG` | Legal/cultural requirement in Thailand | Decided |
+| 2026-11-12 | Design system follows Ronald's UI mockup `docs/design/ui-reference.png`: same fonts, colors, style and color usage | Ronald supplied it as the approved reference | Decided |
+| 2026-11-12 | Fonts: Syncopate (700 display / 400 nav & labels, uppercase only) + Montserrat (body) + Noto Sans Myanmar / Thai later | Closest free matches to the mockup, chosen by rendering candidates against it | Decided |
+| 2026-11-12 | Whole site on near-black (`#0A0A0A` / `#121213` / `#070807`); no light sections | Mockup is fully dark, Partners strip and footer included | Decided |
+| 2026-11-12 | Yellow `#F9C318` only for logo + "B.C RACING" wordmark + focus ring; all UI chrome white/grey (circle outline arrow buttons) | Mockup's color usage; yellow elsewhere comes from photography | Decided |
+| 2026-11-12 | Photography graded dark and cinematic with a left scrim; mockup's car/people/partner logos are placeholders, not content | Real car photo is bright daytime with Voltronic livery; mockup imagery is AI | Decided |
+| 2026-11-12 | **Structure: hub homepage + separate pages** — `/`, `/team`, `/drivers`, `/racing`, `/stories`, `/stories/[slug]`, `/partners` | Ronald — matches the mockup | Decided |
+| 2026-11-12 | **English first**, English URLs at root; Burmese/Thai later via next-intl (`localePrefix: 'as-needed'`); all copy kept in content files now | Ronald | Decided |
+| 2026-11-12 | **Stories = MDX files in the repo** (`content/stories/`), `draft` flag, no CMS | Ronald | Decided |
+| 2026-11-12 | **No enquiry path in v1** — no contact/partner form, no mailto CTA | Ronald | Decided |
+| 2026-11-12 | Mockup's search icon left out of v1 | Claude — 5 pages, nothing to search yet; easy to add later. Ronald can override | Decided |
+| 2026-11-12 | All pages statically generated; no API routes or server actions in v1 | Follows from no forms | Decided |
+| 2026-11-12 | Fact status model (`confirmed` / `observed` / `tbc`): production renders confirmed only; dev shows badges | Placeholders and unconfirmed facts can never leak to production | Decided |
+| 2026-11-12 | `car.JPG` forbidden zone: nothing above y = 460px; three verified safe crops in `assets.md` | Billboard bottom edge measured at y ≈ 412px | Decided |
+| 2026-11-12 | Pre-approved dependencies: see `docs/plan.md` → "Dependencies". Anything else needs Ronald's OK | Keep the bundle small and the stack predictable | Decided |
+| 2026-11-12 | Claude Code setup: `CLAUDE.md` imports progress + decisions; skills `/ui-check` and `/wrap-session`; `.claude/settings.json` permissions | Consistent sessions, visual QA against the mockup, memory kept current | Decided |

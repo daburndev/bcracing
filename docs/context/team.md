@@ -1,0 +1,48 @@
+# Team facts — B.C Racing
+
+Human-readable source of truth for every fact on the site. `src/content/*.ts` mirrors it using the `Fact` status type (see `site-spec.md`) — when one changes, update the other.
+**Confirmed** = published. **Observed** = seen in our media; shown in dev only until the team says yes. **TBC** = unknown; dev shows a placeholder, production omits it.
+
+## Confirmed
+| Fact | Value | Source |
+|---|---|---|
+| Team name | B.C Racing (styled "B.C RACING" in the logo) | Logo file |
+| Positioning | Myanmar's first international professional racing team | Ronald |
+| Competes in | Thailand's circuit racing series | Ronald |
+| Title sponsor | Yangon Motorsport Complex (YMC) | `media/titlesponsor.jpg` |
+
+## Observed (confirm before publishing)
+| Fact | What we see | Where |
+|---|---|---|
+| Series | PT Maxnitron Racing Series (PTRS) — PTRS branding on the gantry and car | `media/car.JPG` |
+| Circuit in photo | Chang International Circuit, Buriram | `media/car.JPG` |
+| Car | Honda Jazz (3rd gen), race number 96 — windscreen reads "N96" (class prefix?) | `media/car.JPG` |
+| Livery | Blue / white / red with Voltronic branding — **not** the team's yellow/black | `media/car.JPG` |
+| Driver | "Z.M. Paing" on race-suit belt, Myanmar flag | `media/driver.PNG` |
+| Driver kit | Sparco race suit, Maxnitron chest patch | `media/driver.PNG` |
+| Possible partners on car | Voltronic (most prominent), others small/illegible | `media/car.JPG` |
+
+## Series background (public info, Nov 2026)
+- PTRS is backed by PTG (PT / Maxnitron fuel & lubricants brand).
+- 2026 season: 7 races across 3 weekends. Round 2 was at Chang International Circuit, Buriram (14–16 Aug 2026); the finale was the Songkhla Grand Prix street circuit (14–18 Oct 2026).
+- 2026 classes: Siam GTMC, Siam GTRC, Siam Truck, Siam Group A, Siam Group N, Siam Eco. Support races include Isuzu Challenge Thailand and Honda One Make Race.
+- The 2026 season is finished → the site should show a **2026 season recap** and the **2027 season** (dates TBC).
+
+## TBC — need from the team
+- [ ] Driver's full name (English + Burmese spelling), short bio, racing history, nationality line
+- [ ] Is Z.M. Paing the only driver? Any co-drivers / reserve drivers?
+- [ ] Which class does #96 race in (Group N? Honda One Make?) and the car's official name/spec (engine, power, weight, gearbox)
+- [ ] 2026 results per race (position, class position, notable moments) — only real results
+- [ ] 2027 calendar (dates + circuits) once PTRS publishes it
+- [ ] Founding year, base (Yangon? Bangkok?), team principal / key people
+- [ ] Team story / mission statement in the team's own words
+- [ ] Full partner list with tiers (title / official / supplier), logo files in SVG or high-res PNG, and permission to display
+- [ ] Is Voltronic a team partner or a car-owner/livery partner?
+- [ ] Will the 2027 car carry B.C yellow/black livery?
+- [ ] Official social links (Facebook, Instagram, TikTok, YouTube) — footer and story empty state
+- [ ] Domain name (e.g. bcracing.com / bcracingmm.com) and who owns it
+- [ ] Tagline: is "RACING IS OUR DNA" (from the mockup) the team's line?
+- [ ] One line about YMC for the Partners page, and written OK to display their logo
+- [ ] At least 1–2 real stories for launch (e.g. 2026 season recap) — written or approved by the team
+
+Not needed for v1: partnership/media contact email (no enquiry path at launch).

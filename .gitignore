@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# next.js / build
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# deploy
+.vercel/
+
+# env (none needed in v1)
+.env*
+!.env.example
+
+# tooling output
+.shots/
+coverage/
+playwright-report/
+test-results/
+_scaffold/
+
+# logs & OS
+*.log
+.DS_Store
+
+# Claude Code personal settings
+.claude/settings.local.json
+CLAUDE.local.md
