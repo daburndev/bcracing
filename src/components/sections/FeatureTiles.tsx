@@ -35,7 +35,7 @@ function TileVisual({ image, featured }: { image: TileImage; featured: boolean }
             width={800}
             height={402}
             sizes="(min-width: 48rem) 720px, 440px"
-            className="absolute top-[30%] right-[-18%] w-[118%] max-w-none opacity-30 grayscale transition-[filter,opacity] duration-700 ease-out-soft group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0 md:top-1/2 md:right-[2%] md:w-[56%] md:max-w-[46rem] md:-translate-y-1/2 lg:right-[4%]"
+            className="absolute top-[40%] right-[-18%] w-[118%] max-w-none opacity-30 grayscale transition-[filter,opacity] duration-700 ease-out-soft group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0 md:top-1/2 md:right-[2%] md:w-[56%] md:max-w-[46rem] md:-translate-y-1/2 lg:right-[4%]"
           />
         )}
         <Image
@@ -47,7 +47,7 @@ function TileVisual({ image, featured }: { image: TileImage; featured: boolean }
           className={cn(
             "absolute w-auto max-w-none",
             featured
-              ? "top-[22%] right-[-10%] h-[100%] md:top-[7%] md:right-[4%] md:h-[120%] lg:right-[8%]"
+              ? "top-[32%] right-[-10%] h-[92%] md:top-[7%] md:right-[4%] md:h-[120%] lg:right-[8%]"
               : "top-[6%] right-[-4%] h-[300%] md:top-[7%] md:right-[-30%] md:h-[150%] lg:right-[-12%] lg:h-[175%]",
           )}
         />
@@ -93,7 +93,7 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
               href={tile.href}
               className={cn(
                 "group relative flex overflow-hidden bg-bc-bg focus-visible:outline-none",
-                featured ? "h-[30rem] items-stretch md:h-[28rem] md:items-center lg:h-[32rem]" : "h-56 items-end md:h-75 md:items-center",
+                featured ? "h-[33rem] items-stretch md:h-[28rem] md:items-center lg:h-[32rem]" : "h-56 items-end md:h-75 md:items-center",
               )}
             >
               <TileVisual image={tile.image} featured={featured} />
@@ -129,6 +129,11 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
                   <h2 className={cn("type-title", featured ? "max-w-[12ch] md:max-w-none" : "max-w-[12ch] md:max-w-[10ch]")}>
                     {tile.title}
                   </h2>
+                  {tile.subtitle && isVisible(tile.subtitle) && (
+                    <p className="mt-2 type-title-light text-bc-text md:mt-3">
+                      <FactText fact={tile.subtitle} />
+                    </p>
+                  )}
                   <p
                     className={cn(
                       "mt-4 hidden type-body text-bc-text-muted md:line-clamp-3",

@@ -22,8 +22,8 @@ export const driversDebut: Fact<string> = {
 /** Mirrors docs/context/team.md. A driver only renders once their name is confirmed. */
 export const drivers: Driver[] = [
   {
-    id: "zm-paing",
-    name: { status: "observed", value: "Z.M. Paing", source: "race-suit belt, media/driver.PNG" },
+    id: "zaw-myo-paing",
+    name: { status: "confirmed", value: "Zaw Myo Paing", source: "Ronald, 2026-11-12" },
     nationality: {
       status: "observed",
       value: { country: "Myanmar", flag: "/flags/mm.svg" },

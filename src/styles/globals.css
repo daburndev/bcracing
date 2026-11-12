@@ -124,6 +124,14 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
+@utility type-title-light {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 @utility type-stat {
   font-family: var(--font-display);
   font-size: var(--text-stat);

@@ -12,6 +12,7 @@ Human-readable source of truth for every fact on the site. `src/content/*.ts` mi
 | Title sponsor | Yangon Motorsport Complex (YMC) | `media/titlesponsor.jpg` |
 | Team distinction | Only Myanmar professional international racing team with FIA certified drivers | Ronald, 2026-11-12 |
 | Drivers' international debut | Since 2016 ("International debut since 2016") | Ronald, 2026-11-12 |
+| Driver | Zaw Myo Paing ("Z.M. Paing" on the race-suit belt) | Ronald, 2026-11-12 |
 
 ## Observed (confirm before publishing)
 | Fact | What we see | Where |
@@ -20,7 +21,7 @@ Human-readable source of truth for every fact on the site. `src/content/*.ts` mi
 | Circuit in photo | Chang International Circuit, Buriram | `media/car.JPG` |
 | Car | Honda Jazz (3rd gen), race number 96 — windscreen reads "N96" (class prefix?) | `media/car.JPG` |
 | Livery | Blue / white / red with Voltronic branding — **not** the team's yellow/black | `media/car.JPG` |
-| Driver | "Z.M. Paing" on race-suit belt, Myanmar flag | `media/driver.PNG` |
+| Driver nationality | Myanmar flag on race-suit belt | `media/driver.PNG` |
 | Driver kit | Sparco race suit, Maxnitron chest patch | `media/driver.PNG` |
 | Possible partners on car | Voltronic (most prominent), others small/illegible | `media/car.JPG` |
 
@@ -31,8 +32,9 @@ Human-readable source of truth for every fact on the site. `src/content/*.ts` mi
 - The 2026 season is finished → the site should show a **2026 season recap** and the **2027 season** (dates TBC).
 
 ## TBC — need from the team
-- [ ] Driver's full name (English + Burmese spelling), short bio, racing history, nationality line
-- [ ] Is Z.M. Paing the only driver? Any co-drivers / reserve drivers?
+- [x] Driver's full name in English: Zaw Myo Paing (Ronald, 2026-11-12)
+- [ ] Driver's name in Burmese, short bio, racing history, nationality line
+- [ ] Is Zaw Myo Paing the only driver? Any co-drivers / reserve drivers?
 - [ ] Which class does #96 race in (Group N? Honda One Make?) and the car's official name/spec (engine, power, weight, gearbox)
 - [ ] 2026 results per race (position, class position, notable moments) — only real results
 - [ ] 2027 calendar (dates + circuits) once PTRS publishes it

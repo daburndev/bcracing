@@ -1,7 +1,7 @@
 import type { Fact, ImageAsset } from "@/content/types";
 import { ui } from "@/content/en/ui";
 import { team } from "@/content/team";
-import { driversDebut } from "@/content/drivers";
+import { drivers, driversDebut } from "@/content/drivers";
 
 export type HeroSlide = {
   id: string;
@@ -40,6 +40,8 @@ export type FeatureTile = {
   image: TileImage;
   /** Small label above the title (a confirmed fact). */
   kicker?: Fact<string>;
+  /** Line under the title, e.g. the driver's name. */
+  subtitle?: Fact<string>;
   /** Full-width lead tile with room for the portrait. */
   featured?: boolean;
 };
@@ -52,6 +54,7 @@ export const featureTiles: FeatureTile[] = [
     href: "/drivers",
     image: { kind: "cutout", src: "/images/drivers/driver-cutout.webp", width: 782, height: 1094 },
     kicker: driversDebut,
+    subtitle: drivers[0]?.name,
     featured: true,
   },
   {
