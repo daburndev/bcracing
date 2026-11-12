@@ -29,3 +29,6 @@ Status: **Proposed** (waiting for Ronald) → **Decided** / **Superseded**. Clau
 | 2026-11-12 | `car.JPG` forbidden zone: nothing above y = 460px; three verified safe crops in `assets.md` | Billboard bottom edge measured at y ≈ 412px | Decided |
 | 2026-11-12 | Pre-approved dependencies: see `docs/plan.md` → "Dependencies". Anything else needs Ronald's OK | Keep the bundle small and the stack predictable | Decided |
 | 2026-11-12 | Claude Code setup: `CLAUDE.md` imports progress + decisions; skills `/ui-check` and `/wrap-session`; `.claude/settings.json` permissions | Consistent sessions, visual QA against the mockup, memory kept current | Decided |
+| 2026-11-12 | Keep the Next 16.4 scaffold defaults `cacheComponents` + `partialPrefetching`; Tailwind wired through `@tailwindcss/turbopack` (the scaffold's loader) instead of the PostCSS plugin | Claude — current create-next-app output; build is fully static with them on | Proposed |
+| 2026-11-12 | `agentRules: false` + `devIndicators: false` in `next.config.ts`; no `AGENTS.md` | Claude — `CLAUDE.md` is our single agent file; dev badge would pollute `/ui-check` screenshots | Proposed |
+| 2026-11-12 | `npm run images` not added in Phase 0; added with `process-images.mjs` in Phase 2, after Ronald supplies/approves the assets | Ronald asked to be asked for image and media assets | Proposed |
