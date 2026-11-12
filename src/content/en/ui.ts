@@ -67,7 +67,7 @@ export const ui = {
     timeline: {
       label: "Our journey",
       title: "Our journey",
-      cta: "Full timeline",
+      cta: "View full timeline",
       fromRacing: "Our journey",
       empty: "Our journey is being written.",
       emptyBody: "Milestones and results will appear here.",
@@ -80,9 +80,6 @@ export const ui = {
           .filter(Boolean)
           .join(" · "),
       noEvents: "No events",
-      swipe: "Our journey by year — swipe to explore",
-      pause: "Pause timeline",
-      play: "Play timeline",
       position: "Pos",
       classPosition: "Class",
     },
