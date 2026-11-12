@@ -34,7 +34,7 @@ export function HeroSlide({ slide, first }: Props) {
     fetchPriority: first ? "high" : "auto",
   });
 
-  const Headline = first ? "h1" : "p";
+  const Heading = first ? "h1" : "p";
   const tagline = isPublishable(slide.tagline) ? slide.tagline.value : slide.taglineFallback;
   const enter = "motion-safe:group-data-[active=true]:animate-hero-in";
 
@@ -62,14 +62,17 @@ export function HeroSlide({ slide, first }: Props) {
       {/* --hero-controls: room reserved for carousel indicators (set by CarouselControls). */}
       <div className="absolute inset-x-0 bottom-0 pb-14 md:inset-y-0 md:flex md:items-center md:pb-[var(--hero-controls,0px)]">
         <Container>
-          <Headline className={`type-display ${enter}`}>{slide.headline}</Headline>
-          <p className={`mt-1 type-subdisplay md:max-w-[60%] lg:max-w-[min(36rem,50%)] ${enter}`} style={{ animationDelay: "80ms" }}>
+          {slide.headline && (
+            <p className={`mb-1 type-display ${enter}`}>{slide.headline}</p>
+          )}
+          <Heading className={`type-subdisplay md:max-w-[60%] lg:max-w-[min(36rem,50%)] ${enter}`}>
+            {slide.srPrefix && <span className="sr-only">{slide.srPrefix}</span>}
             {tagline}
-          </p>
+          </Heading>
           {!isPublishable(slide.tagline) && (
             <DevBadge kind="tbc" label="tagline — showing positioning line" className="mt-2" />
           )}
-          <div className={`mt-8 md:mt-10 ${enter}`} style={{ animationDelay: "160ms" }}>
+          <div className={`mt-8 md:mt-10 ${enter}`} style={{ animationDelay: "120ms" }}>
             <CircleCta href={slide.cta.href} label={slide.cta.label} />
           </div>
         </Container>

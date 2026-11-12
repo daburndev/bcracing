@@ -9,7 +9,10 @@ export type HeroSlide = {
   image: { wide: ImageAsset; square: ImageAsset };
   /** Optional muted background loop; fades in over the still once the page has loaded. */
   video?: { mp4: string; webm: string };
-  headline: string;
+  /** Optional bold display line above the tagline (v1 shows none: the logo carries the name). */
+  headline?: string;
+  /** Prefix read by search engines and screen readers only, so the h1 still names the team. */
+  srPrefix?: string;
   /** Team tagline once confirmed; `taglineFallback` (confirmed positioning) renders until then. */
   tagline: Fact<string>;
   taglineFallback: string;
@@ -24,10 +27,10 @@ export const heroSlides: HeroSlide[] = [
       square: { src: "/images/home/hero-square.webp", width: 1016, height: 1016, alt: "Race car on track" },
     },
     video: { mp4: "/images/home/hero.mp4", webm: "/images/home/hero.webm" },
-    headline: "B.C Racing",
+    srPrefix: "B.C Racing — ",
     tagline: { status: "tbc", label: 'tagline — "Racing is our DNA"?' },
     taglineFallback: "Myanmar's first international racing team",
-    cta: { label: "Discover the team", href: "/team" },
+    cta: { label: "Discover our racing programme", href: "/racing" },
   },
 ];
 

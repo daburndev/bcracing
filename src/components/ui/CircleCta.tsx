@@ -45,7 +45,7 @@ export function CircleCta({ href, label, ariaLabel, size, filled, className }: C
       className={cn("group inline-flex items-center gap-4 text-bc-text", !label && "rounded-full", className)}
     >
       <CircleArrow size={size} filled={filled} />
-      {label && <span className="type-label">{label}</span>}
+      {label && <span className="type-label text-balance">{label}</span>}
     </Link>
   );
 }
