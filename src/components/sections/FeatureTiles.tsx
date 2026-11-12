@@ -153,14 +153,16 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
                       <FactText fact={tile.subtitle} />
                     </p>
                   )}
-                  <p
-                    className={cn(
-                      "mt-4 hidden type-body text-bc-text-muted md:line-clamp-3",
-                      featured ? "max-w-[32ch]" : "max-w-[22ch] lg:max-w-[24ch] 2xl:max-w-[28ch]",
-                    )}
-                  >
-                    {tile.description}
-                  </p>
+                  {tile.description && (
+                    <p
+                      className={cn(
+                        "mt-4 hidden type-body text-bc-text-muted md:line-clamp-3",
+                        featured ? "max-w-[32ch]" : "max-w-[22ch] lg:max-w-[24ch] 2xl:max-w-[28ch]",
+                      )}
+                    >
+                      {tile.description}
+                    </p>
+                  )}
                 </div>
                 <span className={cn("shrink-0 md:mt-6 md:block", featured && "self-start")}>
                   <CircleArrow size="sm" />

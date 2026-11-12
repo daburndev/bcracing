@@ -41,7 +41,8 @@ export type TileImage =
 
 export type FeatureTile = {
   title: string;
-  description: string;
+  /** One line under the title (md+ only). Optional. */
+  description?: string;
   href: string;
   image: TileImage;
   /** Small label above the title (a confirmed fact). */
@@ -67,7 +68,7 @@ export const featureTiles: FeatureTile[] = [
   },
   {
     title: ui.nav.team,
-    description: "Myanmar's first international professional racing team.",
+    // No description: the FIA line above the title already says it (Ronald, 2026-11-12).
     href: "/team",
     image: { kind: "photo", src: "/images/team/team-wide.webp", width: 2048, height: 1024, position: "75% 0%" },
     kicker: team.distinction,
