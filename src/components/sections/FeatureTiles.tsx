@@ -22,20 +22,21 @@ function TileVisual({ image, featured }: { image: TileImage; featured: boolean }
     // Portrait cut-out on the raised surface. Featured: head to waist with room to breathe;
     // standard tiles: head and shoulders.
     return (
-      <div className={`absolute inset-0 bg-bc-surface ${ZOOM}`}>
+      // Featured: background stays still; only the logo and the driver grow on hover/focus.
+      <div className={cn("absolute inset-0 bg-bc-surface", !featured && ZOOM)}>
         <div
           aria-hidden
           className="absolute inset-0 bg-[radial-gradient(closest-side_at_72%_55%,var(--bc-lift),transparent)]"
         />
         {featured && (
-          // BC monogram behind the driver: grey at rest, original colours on hover / keyboard focus.
+          // BC monogram behind the driver, in its own colours (logo use of yellow).
           <Image
             src="/images/logo/monogram-full.png"
             alt=""
             width={800}
             height={402}
             sizes="(min-width: 48rem) 720px, 440px"
-            className="absolute top-[40%] right-[-18%] w-[118%] max-w-none opacity-50 grayscale transition-[filter,opacity] duration-700 ease-out-soft group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0 md:top-1/2 md:right-[2%] md:w-[56%] md:max-w-[46rem] md:-translate-y-1/2 lg:right-[4%]"
+            className="absolute top-[40%] right-[-18%] w-[118%] max-w-none transition-[scale] duration-700 ease-out-soft motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06] md:top-1/2 md:right-[2%] md:w-[56%] md:max-w-[46rem] md:-translate-y-1/2 lg:right-[4%]"
           />
         )}
         <Image
@@ -47,7 +48,7 @@ function TileVisual({ image, featured }: { image: TileImage; featured: boolean }
           className={cn(
             "absolute w-auto max-w-none",
             featured
-              ? "top-[32%] right-[-10%] h-[92%] md:top-[7%] md:right-[4%] md:h-[120%] lg:right-[8%]"
+              ? "top-[32%] right-[-10%] h-[92%] origin-[50%_80%] transition-[scale] duration-700 ease-out-soft motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06] md:top-[7%] md:right-[4%] md:h-[120%] lg:right-[8%]"
               : "top-[6%] right-[-4%] h-[300%] md:top-[7%] md:right-[-30%] md:h-[150%] lg:right-[-12%] lg:h-[175%]",
           )}
         />
