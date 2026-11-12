@@ -14,6 +14,7 @@ Human-readable source of truth for every fact on the site. `src/content/*.ts` mi
 | Drivers' international debut | Since 2016 ("International debut since 2016") | Ronald, 2026-11-12 |
 | Driver | Zaw Myo Paing ("Z.M. Paing" on the race-suit belt) | Ronald, 2026-11-12 |
 | Series | PT Maxnitron Racing Series (PTRS) | Ronald, 2026-11-12 (supplied the PTRS logo for the Racing Programme card) |
+| Social accounts | @bcracingofficial on Facebook, Instagram, TikTok and YouTube | Ronald, 2026-11-12 |
 
 ## Observed (confirm before publishing)
 | Fact | What we see | Where |
@@ -43,7 +44,7 @@ Human-readable source of truth for every fact on the site. `src/content/*.ts` mi
 - [ ] Full partner list with tiers (title / official / supplier), logo files in SVG or high-res PNG, and permission to display
 - [ ] Is Voltronic a team partner or a car-owner/livery partner?
 - [ ] Will the 2027 car carry B.C yellow/black livery?
-- [ ] Official social links (Facebook, Instagram, TikTok, YouTube) — footer and story empty state
+- [x] Official social links: @bcracingofficial on Facebook, Instagram, TikTok, YouTube (Ronald, 2026-11-12)
 - [ ] Domain name (e.g. bcracing.com / bcracingmm.com) and who owns it
 - [ ] Tagline: is "RACING IS OUR DNA" (from the mockup) the team's line?
 - [ ] One line about YMC for the Partners page, and written OK to display their logo

@@ -12,15 +12,20 @@ export const nav: NavItem[] = [
   { label: ui.nav.partners, href: "/partners" },
 ];
 
-export type SocialPlatform = "youtube" | "instagram" | "facebook";
+export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "youtube";
 
 export type Social = { platform: SocialPlatform; name: string; url: Fact<string> };
 
-/** Official accounts. Mirrors docs/context/team.md → TBC "Official social links". Only confirmed ones render. */
+/** Official handle on every platform (Ronald, 2026-11-12). */
+export const socialHandle = "bcracingofficial";
+const confirmed = (value: string) => ({ status: "confirmed" as const, value, source: "Ronald, 2026-11-12" });
+
+/** Official accounts. Mirrors docs/context/team.md. Only confirmed ones render. */
 export const socials: Social[] = [
-  { platform: "youtube", name: "YouTube", url: { status: "tbc", label: "YouTube URL" } },
-  { platform: "instagram", name: "Instagram", url: { status: "tbc", label: "Instagram URL" } },
-  { platform: "facebook", name: "Facebook", url: { status: "tbc", label: "Facebook URL" } },
+  { platform: "facebook", name: "Facebook", url: confirmed(`https://www.facebook.com/${socialHandle}`) },
+  { platform: "instagram", name: "Instagram", url: confirmed(`https://www.instagram.com/${socialHandle}`) },
+  { platform: "tiktok", name: "TikTok", url: confirmed(`https://www.tiktok.com/@${socialHandle}`) },
+  { platform: "youtube", name: "YouTube", url: confirmed(`https://www.youtube.com/@${socialHandle}`) },
 ];
 
 export const siteMeta = {
