@@ -95,7 +95,7 @@ export default function StyleguidePage() {
 
   return (
     <div>
-      <Container className="py-16">
+      <Container className="pt-28 pb-16 xl:pt-16">
         <p className="type-label text-bc-grey-400">B.C Racing · dev only</p>
         <h1 className="mt-4 type-display">Styleguide</h1>
       </Container>

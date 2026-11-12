@@ -3,12 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { X } from "lucide-react";
 import type { NavItem } from "@/content/site";
 import { ui } from "@/content/en/ui";
 import { cn } from "@/lib/cn";
 import { Logo } from "./Logo";
 import { isCurrent } from "./navCurrent";
+
+/** Circle outline button, as the CTAs: darkened backing so it reads over video; fills white on hover. */
+const CIRCLE =
+  "flex size-11 items-center justify-center rounded-full border border-bc-text bg-bc-bg/40 text-bc-text backdrop-blur-sm transition-tint hover:bg-bc-text hover:text-bc-bg";
 
 /**
  * Full-screen menu below xl. A modal <dialog> gives focus trapping, Esc to close,
@@ -64,9 +68,13 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="-mr-2 flex size-11 items-center justify-center text-bc-text"
+        className={CIRCLE}
       >
-        <Menu size={28} strokeWidth={1.5} aria-hidden />
+        {/* Two-line menu mark, drawn to match the 1.5px stroke icons. */}
+        <svg aria-hidden width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <line x1="0" y1="1" x2="18" y2="1" />
+          <line x1="0" y1="9" x2="18" y2="9" />
+        </svg>
       </button>
 
       <dialog
@@ -85,9 +93,9 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
               onClick={close}
               aria-label={ui.a11y.closeMenu}
               autoFocus
-              className="-mr-2 flex size-11 items-center justify-center text-bc-text"
+              className={CIRCLE}
             >
-              <X size={28} strokeWidth={1.5} aria-hidden />
+              <X size={18} strokeWidth={1.5} aria-hidden />
             </button>
           </div>
           <nav aria-label={ui.a11y.mainNav} className="pt-10">

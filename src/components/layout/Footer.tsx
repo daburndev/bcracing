@@ -23,7 +23,7 @@ function Socials() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={name}
-                className="flex size-11 items-center justify-center text-bc-text transition-colors duration-200 hover:text-bc-text-muted"
+                className="flex size-11 items-center justify-center text-bc-text transition-tint hover:text-bc-text-muted"
               >
                 <SocialIcon platform={platform} />
               </a>
@@ -63,7 +63,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="type-micro whitespace-nowrap text-bc-text transition-colors duration-200 hover:text-bc-text-muted"
+                    className="type-micro whitespace-nowrap text-bc-text transition-tint hover:text-bc-text-muted"
                   >
                     {item.label}
                   </Link>
