@@ -7,3 +7,5 @@ export type ObservedFact<T> = { status: "observed"; value: T; source: string };
 export type TbcFact = { status: "tbc"; label: string };
 
 export type Fact<T> = ConfirmedFact<T> | ObservedFact<T> | TbcFact;
+
+export type ImageAsset = { src: string; width: number; height: number; alt: string };

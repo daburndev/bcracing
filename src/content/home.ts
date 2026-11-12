@@ -1,0 +1,62 @@
+import type { Fact, ImageAsset } from "@/content/types";
+import { ui } from "@/content/en/ui";
+
+export type HeroSlide = {
+  id: string;
+  /** Wide crop for ≥ md, square crop for mobile. */
+  image: { wide: ImageAsset; square: ImageAsset };
+  headline: string;
+  /** Team tagline once confirmed; `taglineFallback` (confirmed positioning) renders until then. */
+  tagline: Fact<string>;
+  taglineFallback: string;
+  cta: { label: string; href: string };
+};
+
+export const heroSlides: HeroSlide[] = [
+  {
+    id: "team",
+    image: {
+      wide: { src: "/images/home/hero-wide.webp", width: 1720, height: 737, alt: "Race car on track" },
+      square: { src: "/images/home/hero-square.webp", width: 1016, height: 1016, alt: "Race car on track" },
+    },
+    headline: "B.C Racing",
+    tagline: { status: "tbc", label: 'tagline — "Racing is our DNA"?' },
+    taglineFallback: "Myanmar's first international racing team",
+    cta: { label: "Discover the team", href: "/team" },
+  },
+];
+
+export type TileImage =
+  | { kind: "photo"; src: string; width: number; height: number }
+  | { kind: "cutout"; src: string; width: number; height: number }
+  | { kind: "placeholder"; description: string };
+
+export type FeatureTile = { title: string; description: string; href: string; image: TileImage };
+
+export const featureTiles: FeatureTile[] = [
+  {
+    title: ui.nav.team,
+    description: "Myanmar's first international professional racing team.",
+    href: "/team",
+    image: { kind: "placeholder", description: "crew / garage photo" },
+  },
+  {
+    title: ui.nav.drivers,
+    description: "The drivers who represent B.C Racing on track.",
+    href: "/drivers",
+    image: { kind: "cutout", src: "/images/drivers/driver-cutout.webp", width: 782, height: 1094 },
+  },
+  {
+    title: ui.nav.racing,
+    description: "Our season in Thailand's circuit racing series.",
+    href: "/racing",
+    image: { kind: "photo", src: "/images/racing/car-tile.webp", width: 1356, height: 763 },
+  },
+  {
+    title: ui.nav.stories,
+    description: "Race reports and news from the team.",
+    href: "/stories",
+    // Phase 6: newest published story's cover replaces this.
+    image: { kind: "placeholder", description: "newest story cover" },
+  },
+];

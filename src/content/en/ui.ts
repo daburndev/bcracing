@@ -17,6 +17,14 @@ export const ui = {
     menu: "Menu",
     social: "B.C Racing on social media",
   },
+  home: {
+    heroLabel: "Featured",
+    partners: "Partners",
+    slideOf: (n: number, total: number) => `${n} of ${total}`,
+    goToSlide: (n: number) => `Show slide ${n}`,
+    pause: "Pause slideshow",
+    play: "Play slideshow",
+  },
   footer: {
     wordmark: "B.C Racing",
     rights: "B.C Racing. All rights reserved.",

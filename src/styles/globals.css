@@ -17,11 +17,21 @@
   --bc-yellow: #f9c318; /* logo, footer wordmark, focus ring — nothing else */
   --bc-yellow-deep: #a88020; /* logo gradient only */
 
+  /* Stronger than brand-design.md's first values: measured so the brightest pixel behind
+     text stays near #3A3A3A on the real (bright, daytime) photos. */
   --bc-scrim: linear-gradient(
     90deg,
-    rgb(10 10 10 / 0.88) 0%,
-    rgb(10 10 10 / 0.55) 40%,
-    rgb(10 10 10 / 0) 70%
+    rgb(10 10 10 / 0.9) 0%,
+    rgb(10 10 10 / 0.75) 45%,
+    rgb(10 10 10 / 0) 80%
+  );
+
+  /* Mobile hero: photo on top, fading into --bc-bg where the text sits. */
+  --bc-scrim-bottom: linear-gradient(
+    180deg,
+    rgb(10 10 10 / 0) 30%,
+    rgb(10 10 10 / 0.85) 58%,
+    rgb(10 10 10 / 1) 76%
   );
 
   color-scheme: dark;
@@ -51,6 +61,13 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-menu-in: menu-in 600ms var(--ease-out-soft) both;
+  --animate-hero-in: hero-in 600ms var(--ease-out-soft) both;
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
   @keyframes menu-in {
     from {
       opacity: 0;
@@ -142,6 +159,23 @@
 /* Left-side darkening on photos that carry text. */
 @utility scrim {
   background-image: var(--bc-scrim);
+}
+
+@utility scrim-bottom {
+  background-image: var(--bc-scrim-bottom);
+}
+
+/* Sections fade in once when scrolled into view (only when JS runs; see Reveal). */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    transition:
+      opacity 800ms var(--ease-out-soft),
+      transform 800ms var(--ease-out-soft);
+  }
+  .js [data-reveal]:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
 /* Keyboard focus ring — one of the three permitted uses of yellow. */

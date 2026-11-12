@@ -77,6 +77,16 @@ try {
       const res = await page.goto(url, { waitUntil: "networkidle" });
       if (!res || !res.ok()) throw new Error(`${url} returned ${res?.status()}`);
       await page.evaluate(() => document.fonts.ready);
+      // Scroll through once so scroll-triggered reveals and lazy images run, then return to top.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight / 2) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 60));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(900);
       const file = path.join(outDir, `${width}.png`);
       await page.screenshot({ path: file, fullPage: true, animations: "disabled" });
       console.log(file);

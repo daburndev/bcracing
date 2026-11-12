@@ -19,6 +19,8 @@ const montserrat = Montserrat({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-montserrat",
+  // Body copy sits below the fold on mobile; don't let it compete with the hero image for LCP.
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -39,7 +41,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${syncopate.variable} ${montserrat.variable}`}>
+    <html lang="en" className={`${syncopate.variable} ${montserrat.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Marks JS as available before paint so Reveal can hide-then-fade without a flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
