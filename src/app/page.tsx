@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { TeamJsonLd } from "@/components/seo/TeamJsonLd";
 import { TimelineTeaser } from "@/components/sections/TimelineTeaser";
 import { isDev } from "@/lib/env";
-import { MIN_LANDING_YEARS, timelineStats, timelineYears } from "@/lib/timeline";
+import { MIN_LANDING_YEARS, timelineYears } from "@/lib/timeline";
 
 /** The Latest Stories tile shows the newest story's cover when it has one. */
 function withNewestCover(tiles: FeatureTile[]): FeatureTile[] {
@@ -39,7 +39,7 @@ export default function Home() {
       </div>
       {showJourney && (
         <Reveal>
-          <TimelineTeaser years={years} stats={timelineStats()} />
+          <TimelineTeaser years={years} />
         </Reveal>
       )}
       <Reveal>

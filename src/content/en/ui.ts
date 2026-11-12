@@ -43,10 +43,14 @@ export const ui = {
       number: (n: string) => `No. ${n}`,
     },
     racing: {
+      description:
+        "B.C Racing's upcoming programme: PT Maxnitron Racing Series 2027, D1 Grand Prix and DC Drift Competition in Thailand, and all YMC events in Myanmar.",
+      upcoming: "Upcoming programme",
+      headline: "Two countries. One racing team.",
       competingIn: (series: string) => `Competing in ${series}.`,
       series: "The series",
       car: "The car",
-      season2026: "2026 season",
+      season2026: "2026 season recap",
       calendar2027: "2027 calendar",
       next: "Latest stories",
       results: { round: "Round", circuit: "Circuit", date: "Date", race: "Race", position: "Pos", classPosition: "Class" },

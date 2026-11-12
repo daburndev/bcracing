@@ -72,3 +72,16 @@ Landing highlights: 2016 debut · 2018 Underground Drift Thailand P2 · 2020 Mya
 - [ ] At least 1–2 real stories for launch (e.g. 2026 season recap) — written or approved by the team
 
 Not needed for v1: partnership/media contact email (no enquiry path at launch).
+
+## Upcoming racing programme — confirmed 2026-11-12
+
+Ronald confirmed the following planned participation for `/racing`. These are the team's upcoming plans; dates, venues and individual round entries have not been supplied.
+
+| Category | Competition / scope | Country | Source |
+|---|---|---|---|
+| Circuit racing | PT Maxnitron Racing Series 2027 | Thailand | Ronald, 2026-11-12 (programme brief) |
+| Drift | D1 Grand Prix | Thailand | Ronald, 2026-11-12 (programme brief) |
+| Drift | DC Drift Competition | Thailand | Ronald, 2026-11-12 (programme brief) |
+| YMC events | All Yangon Motorsport Complex events | Myanmar | Ronald, 2026-11-12 (programme brief) |
+
+Mirrored in `src/content/programme.ts`. D1 and DC share the Drift category. The year 2027 was specified for PTRS; other competition dates remain unspecified. The 2026 results remain historical, separate from this upcoming programme. Existing logo-display approval covers PTRS and YMC; D1 and DC are presented by name.

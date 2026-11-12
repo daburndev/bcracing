@@ -82,7 +82,7 @@ export const featureTiles: FeatureTile[] = [
   },
   {
     title: ui.nav.racing,
-    description: "Our season in Thailand's circuit racing series.",
+    description: "Circuit racing and drift in Thailand. YMC events in Myanmar.",
     href: "/racing",
     image: { kind: "photo", src: "/images/racing/car-tile.webp", width: 1356, height: 763 },
     // Third-party marks: OK to display confirmed by Ronald (2026-11-12).

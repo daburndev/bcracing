@@ -65,38 +65,13 @@ function YearSummary({ items }: { items: TimelineEntry[] }) {
 }
 
 /**
- * Landing "Our journey": every racing year on one track, oldest → newest. Desktop fits all
- * years across the width (quiet years compressed to a dashed stretch); smaller screens swipe.
- */
-type Stats = { events: number; podiums: number; championships: number };
-
-/** Three headline numbers — the takeaway first for scanners (mobile/tablet). */
-function StatBlock({ stats }: { stats: Stats }) {
-  const items = [
-    [stats.events, t.stats.events],
-    [stats.podiums, t.stats.podiums],
-    [stats.championships, stats.championships === 1 ? "Title" : t.stats.championships],
-  ].filter(([n]) => Number(n) > 0) as [number, string][];
-  return (
-    <dl className="grid grid-cols-3 border-y border-bc-line">
-      {items.map(([n, label], i) => (
-        <div key={label} className={cn("flex flex-col-reverse gap-2 py-5", i > 0 && "border-l border-bc-line pl-4")}>
-          <dt className="type-label text-bc-text-muted">{label}</dt>
-          <dd className="type-stat">{n}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-/**
  * Mobile/tablet: a vertical, newest-first list with large readable text and no motion —
  * written for a 35–55 audience scanning on phones (Ronald, 2026-11-12).
  */
 function JourneyList({ years }: { years: TimelineYear[] }) {
   const newestFirst = [...years].reverse();
   return (
-    <ol className="relative mt-10 border-l border-bc-line">
+    <ol className="relative border-l border-bc-line">
       {newestFirst.map(({ year, items, gapBefore }) => (
         <Fragment key={year}>
           <li className="relative">
@@ -144,9 +119,9 @@ function JourneyList({ years }: { years: TimelineYear[] }) {
 
 /**
  * Landing "Our journey". Desktop (lg+): every racing year on one horizontal track.
- * Below lg: headline numbers, then a vertical newest-first list.
+ * Below lg: a vertical newest-first list.
  */
-export function TimelineTeaser({ years, stats }: { years: TimelineYear[]; stats: Stats }) {
+export function TimelineTeaser({ years }: { years: TimelineYear[] }) {
   if (years.length === 0) return null;
   return (
     <section aria-labelledby="journey-label" className="border-y border-bc-seam bg-bc-bg py-16 md:py-24">
@@ -156,9 +131,6 @@ export function TimelineTeaser({ years, stats }: { years: TimelineYear[]; stats:
             <SectionLabel as="h2" rule>
               <span id="journey-label">{t.label}</span>
             </SectionLabel>
-            <p className="mt-5 hidden type-label text-bc-text lg:block">
-              {t.summary(stats.events, stats.podiums, stats.championships)}
-            </p>
           </div>
           <div className="hidden lg:block">
             <CircleCta href="/racing/timeline" label={t.cta} />
@@ -166,7 +138,6 @@ export function TimelineTeaser({ years, stats }: { years: TimelineYear[]; stats:
         </div>
 
         <div className="lg:hidden">
-          <StatBlock stats={stats} />
           <JourneyList years={years} />
           <Link
             href="/racing/timeline"

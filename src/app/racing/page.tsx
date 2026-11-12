@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import Image from "next/image";
 import { heroSlides } from "@/content/home";
-import { team } from "@/content/team";
-import { car } from "@/content/car";
+import { racingProgramme } from "@/content/programme";
 import { season } from "@/content/season";
 import { ui } from "@/content/en/ui";
 import { isPublishable, isVisible, show } from "@/lib/facts";
@@ -11,14 +9,15 @@ import { getTimeline } from "@/lib/timeline";
 import { Container } from "@/components/ui/Container";
 import { CircleCta } from "@/components/ui/CircleCta";
 import { FactText } from "@/components/ui/FactText";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeader } from "@/components/sections/SectionHeader";
-import { SpecTable } from "@/components/sections/SpecTable";
+import { RacingProgrammes } from "@/components/sections/RacingProgrammes";
 import { ResultsTable } from "@/components/sections/ResultsTable";
 
 export const metadata: Metadata = pageMetadata({
   title: ui.nav.racing,
-  description: "B.C Racing's programme in the PT Maxnitron Racing Series (PTRS), Thailand's circuit racing series.",
+  description: ui.pages.racing.description,
   path: "/racing",
 });
 
@@ -26,64 +25,26 @@ const SECTION = "py-20 md:py-28";
 
 export default function RacingPage() {
   const t = ui.pages.racing;
+  const programme = show(racingProgramme);
   const results = show(season.results2026);
 
   return (
     <>
       <PageHero eyebrow={ui.pages.eyebrow} title={ui.nav.racing} image={heroSlides[0].image} />
 
-      <section className={SECTION}>
-        <Container>
-          <SectionHeader label={t.series} />
-          {isVisible(season.series) ? (
-            <p className="type-title">
-              <FactText fact={season.series} />
-            </p>
-          ) : (
-            isPublishable(team.competesIn) && (
-              <p className="max-w-[36ch] type-statement">
-                {t.competingIn(team.competesIn.value)}
-              </p>
-            )
-          )}
-          {isVisible(season.seriesAbout) && (
-            <div className="mt-8 max-w-[60ch] type-lead text-bc-text-muted">
-              <FactText fact={season.seriesAbout} />
-            </div>
-          )}
-        </Container>
-      </section>
-
-      {isVisible(car.name) && (
-        <section className={`${SECTION} border-t border-bc-line`}>
-          <Container>
-            <SectionHeader label={t.car} />
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-              <div className="relative aspect-video overflow-hidden">
-                <Image
-                  src="/images/racing/car-tile.webp"
-                  alt="The car on track"
-                  fill
-                  sizes="(min-width: 64rem) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
+      {programme && (
+        <>
+          <section className="py-16 md:py-20">
+            <Container className="grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+              <SectionLabel rule>{t.upcoming}</SectionLabel>
               <div>
-                {isVisible(car.number) && (
-                  <p className="type-numeral">
-                    <FactText fact={car.number} />
-                  </p>
-                )}
-                <p className="mt-6 type-title">
-                  <FactText fact={car.name} />
-                </p>
-                <div className="mt-10">
-                  <SpecTable rows={car.spec} />
-                </div>
+                <h2 className="max-w-[26ch] type-statement">{t.headline}</h2>
+                <p className="mt-6 max-w-[58ch] type-lead text-bc-text-muted">{programme.introduction}</p>
               </div>
-            </div>
-          </Container>
-        </section>
+            </Container>
+          </section>
+          <RacingProgrammes categories={programme.categories} />
+        </>
       )}
 
       {isVisible(season.results2026) && (
@@ -95,7 +56,7 @@ export default function RacingPage() {
         </section>
       )}
 
-      {isVisible(season.calendar2027) && (
+      {isPublishable(season.calendar2027) && (
         <section className={`${SECTION} border-t border-bc-line`}>
           <Container>
             <SectionHeader label={t.calendar2027} />
