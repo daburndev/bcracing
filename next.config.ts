@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // Inlined at build so the footer © year needs no runtime clock (keeps every page fully static).
   env: { BUILD_YEAR: String(new Date().getFullYear()) },
+  images: {
+    // AVIF first (typically 30–50% smaller than WebP); WebP fallback.
+    formats: ["image/avif", "image/webp"],
+  },
   turbopack: {
     rules: {
       "*.css": {

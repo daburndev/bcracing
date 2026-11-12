@@ -53,7 +53,9 @@ export function HeroSlide({ slide, first }: Props) {
         <HeroVideo
           mp4={slide.video.mp4}
           webm={slide.video.webm}
-          className="absolute inset-x-0 top-0 h-[78%] w-full md:h-full"
+          // 1px shorter than the still underneath, so its first frame never counts as a new,
+          // larger LCP candidate (the still stays LCP). The edge sits under the dark fade.
+          className="absolute inset-x-0 top-0 h-[calc(78%-1px)] w-full md:h-[calc(100%-1px)]"
         />
       )}
       <div aria-hidden className="absolute inset-0 scrim-bottom md:hidden" />
