@@ -83,3 +83,4 @@ Status: **Proposed** (waiting for Ronald) → **Decided** / **Superseded**. Clau
 | 2026-11-12 | JSON-LD `SportsTeam` on home built only from confirmed facts: name, positioning, PTRS (`memberOf`), Zaw Myo Paing (`athlete`), YMC (`sponsor`); socials added automatically once confirmed | Claude — site-spec: confirmed fields only | Proposed |
 | 2026-11-12 | `src/styles/tokens.ts` mirrors `--bc-bg` for metadata/manifest (the only hex outside globals.css) | Claude — theme-color and manifest need literal colours | Proposed |
 | 2026-11-12 | The Team tile has no description line (desktop/tablet); tile descriptions are now optional | Ronald — the FIA line above the title carries the message | Decided |
+| 2026-11-12 | Tile text order: title → (driver name) → small line(s) below; all tile small lines and descriptions use Syncopate micro caps in white (mobile drivers debut line stays larger). PTRS/FIA logos stay above the Racing Programme title | Ronald | Decided |

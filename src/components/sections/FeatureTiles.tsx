@@ -113,19 +113,7 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
                   leftEdge && "2xl:pl-[max(4rem,calc((100vw-90rem)/2+4rem))]",
                 )}
               >
-                <div className={cn(featured && "flex flex-col md:block")}>
-                  {kicker && (
-                    <p
-                      className={cn(
-                        "max-w-[34ch] text-bc-text md:mb-4",
-                        featured
-                          ? "order-last mt-4 font-display text-base leading-snug tracking-[0.08em] text-balance uppercase md:mt-0 md:type-label"
-                          : "mb-3 type-micro",
-                      )}
-                    >
-                      <FactText fact={kicker} />
-                    </p>
-                  )}
+                <div>
                   {tile.logos && tile.logos.length > 0 && (
                     <ul className="mb-4 flex items-center gap-4 md:mb-5">
                       {tile.logos.map((logo) => (
@@ -153,15 +141,21 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
                       <FactText fact={tile.subtitle} />
                     </p>
                   )}
-                  {tile.description && (
+                  {/* Small lines under the title share one style: Syncopate micro caps, white. */}
+                  {kicker && (
                     <p
                       className={cn(
-                        "mt-4 hidden type-body text-bc-text-muted md:line-clamp-3",
-                        featured ? "max-w-[32ch]" : "max-w-[22ch] lg:max-w-[24ch] 2xl:max-w-[28ch]",
+                        "mt-3 max-w-[34ch] text-bc-text",
+                        featured
+                          ? "mt-4 font-display text-base leading-snug tracking-[0.08em] text-balance uppercase md:mt-3 md:type-micro"
+                          : "type-micro",
                       )}
                     >
-                      {tile.description}
+                      <FactText fact={kicker} />
                     </p>
+                  )}
+                  {tile.description && (
+                    <p className="mt-3 hidden max-w-[34ch] type-micro text-bc-text md:line-clamp-3">{tile.description}</p>
                   )}
                 </div>
                 <span className={cn("shrink-0 md:mt-6 md:block", featured && "self-start")}>
