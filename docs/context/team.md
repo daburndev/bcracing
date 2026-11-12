@@ -13,11 +13,11 @@ Human-readable source of truth for every fact on the site. `src/content/*.ts` mi
 | Team distinction | Only Myanmar professional international racing team with FIA certified drivers | Ronald, 2026-11-12 |
 | Drivers' international debut | Since 2016 ("International debut since 2016") | Ronald, 2026-11-12 |
 | Driver | Zaw Myo Paing ("Z.M. Paing" on the race-suit belt) | Ronald, 2026-11-12 |
+| Series | PT Maxnitron Racing Series (PTRS) | Ronald, 2026-11-12 (supplied the PTRS logo for the Racing Programme card) |
 
 ## Observed (confirm before publishing)
 | Fact | What we see | Where |
 |---|---|---|
-| Series | PT Maxnitron Racing Series (PTRS) — PTRS branding on the gantry and car | `media/car.JPG` |
 | Circuit in photo | Chang International Circuit, Buriram | `media/car.JPG` |
 | Car | Honda Jazz (3rd gen), race number 96 — windscreen reads "N96" (class prefix?) | `media/car.JPG` |
 | Livery | Blue / white / red with Voltronic branding — **not** the team's yellow/black | `media/car.JPG` |

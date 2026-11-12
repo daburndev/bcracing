@@ -50,6 +50,8 @@ export type FeatureTile = {
   subtitle?: Fact<string>;
   /** Full-width lead tile with room for the portrait. */
   featured?: boolean;
+  /** Small logos above the title, so the tile explains itself at a glance. */
+  logos?: (ImageAsset & { treatment: "plate" | "screen" })[];
 };
 
 /** Order = display order. Our Drivers leads (Ronald, 2026-11-12). */
@@ -75,6 +77,11 @@ export const featureTiles: FeatureTile[] = [
     description: "Our season in Thailand's circuit racing series.",
     href: "/racing",
     image: { kind: "photo", src: "/images/racing/car-tile.webp", width: 1356, height: 763 },
+    // Third-party marks shown at Ronald's request (2026-11-12); written OK from FIA / PTRS pending.
+    logos: [
+      { src: "/images/racing/ptrs.png", width: 806, height: 216, alt: "PT Maxnitron Racing Series (PTRS)", treatment: "screen" },
+      { src: "/images/racing/fia-plate.png", width: 2321, height: 1682, alt: "FIA", treatment: "plate" },
+    ],
   },
   {
     title: ui.nav.stories,

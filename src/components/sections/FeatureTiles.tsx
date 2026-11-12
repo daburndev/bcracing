@@ -126,6 +126,25 @@ export function FeatureTiles({ tiles }: { tiles: FeatureTile[] }) {
                       <FactText fact={kicker} />
                     </p>
                   )}
+                  {tile.logos && tile.logos.length > 0 && (
+                    <ul className="mb-4 flex items-center gap-4 md:mb-5">
+                      {tile.logos.map((logo) => (
+                        <li key={logo.src}>
+                          <Image
+                            src={logo.src}
+                            alt={logo.alt}
+                            width={logo.width}
+                            height={logo.height}
+                            sizes="120px"
+                            className={cn(
+                              "w-auto",
+                              logo.treatment === "screen" ? "h-6 mix-blend-screen md:h-7" : "h-8 md:h-9",
+                            )}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <h2 className={cn("type-title", featured ? "max-w-[12ch] md:max-w-none" : "max-w-[12ch] md:max-w-[10ch]")}>
                     {tile.title}
                   </h2>

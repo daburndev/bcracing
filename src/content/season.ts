@@ -14,9 +14,9 @@ export type CalendarRound = { round: string; circuit: string; dates: string };
 /** Mirrors docs/context/team.md → "Series background" (public info) and TBC list. */
 export const season = {
   series: {
-    status: "observed",
+    status: "confirmed",
     value: "PT Maxnitron Racing Series (PTRS)",
-    source: "PTRS branding on gantry and car, media/car.JPG",
+    source: "Ronald, 2026-11-12",
   } as Fact<string>,
   /** Public series info; shown alongside the series once our participation is confirmed. */
   seriesAbout: {

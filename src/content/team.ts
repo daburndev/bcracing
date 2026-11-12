@@ -20,7 +20,7 @@ export const team = {
     { label: "Base", fact: { status: "tbc", label: "base city" } as Fact<string> },
     {
       label: "Series",
-      fact: { status: "observed", value: "PTRS", source: "PTRS branding on car, media/car.JPG" } as Fact<string>,
+      fact: { status: "confirmed", value: "PTRS", source: "Ronald, 2026-11-12" } as Fact<string>,
     },
     {
       label: "Car number",

@@ -42,6 +42,8 @@ const JOBS = [
   { type: "driver", src: "driver.PNG", out: "drivers/driver-cutout" },
   { type: "logo", src: "bcracinglogo.png", out: "logo" },
   { type: "plate", src: "titlesponsor.jpg", out: "partners/ymc-plate.png" },
+  { type: "plate", src: "fia.svg", out: "racing/fia-plate.png" }, // navy on white: keep its white plate
+  { type: "onDark", src: "ptrs.webp", out: "racing/ptrs.png" }, // white/colour on black: trimmed, shown with mix-blend: screen
   { type: "photo", crop: "team-wide", out: "team/team-wide.webp" },
   { type: "photo", crop: "team-4x3", out: "team/team-4x3.webp" },
   { type: "photo", crop: "story-4x3", out: "home/stories-tile.webp" },
@@ -279,6 +281,14 @@ async function plate({ src, out }) {
   );
 }
 
+/** Logo supplied on a black background: trim the black margin only (no recolouring). */
+async function onDark({ src, out }) {
+  const trimmed = await sharp(path.join(MEDIA, src)).trim({ background: "#000000", threshold: 20 }).toBuffer();
+  const { width } = await sharp(trimmed).metadata();
+  const pad = Math.round(width * 0.04);
+  await write(sharp(trimmed).extend({ top: pad, bottom: pad, left: pad, right: pad, background: "#000000" }), out);
+}
+
 /** 1200×630 share image: graded wide crop anchored right, left scrim, logo lockup on the clear left side. */
 async function og({ crop, out }) {
   const W = 1200;
@@ -352,7 +362,7 @@ async function video({ src, out }) {
   }
 }
 
-const HANDLERS = { car, photo, driver, logo, plate, og, video };
+const HANDLERS = { car, photo, driver, logo, plate, onDark, og, video };
 
 await rm(OUT, { recursive: true, force: true });
 for (const job of JOBS) await HANDLERS[job.type](job);
