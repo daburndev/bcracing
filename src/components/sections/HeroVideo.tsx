@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
-type Props = { mp4: string; webm: string; className?: string };
+type Props = { mp4: string; webm: string; className?: string; paused?: boolean };
 
 type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 
@@ -13,9 +13,18 @@ type NetworkInformation = { saveData?: boolean; effectiveType?: string };
  * video fades in once it is actually playing. Skipped for reduced motion, Save-Data
  * and 2G connections; if autoplay is refused (e.g. low-power mode) the still remains.
  */
-export function HeroVideo({ mp4, webm, className }: Props) {
+export function HeroVideo({ mp4, webm, className, paused = false }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
+  const pausedRef = useRef(paused);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+    const video = ref.current;
+    if (!video || !video.currentSrc) return; // sources not attached yet; start() honours pausedRef
+    if (paused) video.pause();
+    else video.play().catch(() => {});
+  }, [paused]);
 
   useEffect(() => {
     const video = ref.current;
@@ -43,7 +52,7 @@ export function HeroVideo({ mp4, webm, className }: Props) {
         video.appendChild(s);
       }
       video.load();
-      video.play().catch(() => {});
+      if (!pausedRef.current) video.play().catch(() => {});
     };
     const idle = () => {
       if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(start, { timeout: 2000 });

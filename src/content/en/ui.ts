@@ -36,6 +36,10 @@ export const ui = {
       next: "Meet our drivers",
     },
     drivers: {
+      profiles: "Driver profiles",
+      meetDrivers: "Meet our drivers",
+      pauseIntro: "Pause driver intro",
+      playIntro: "Play driver intro",
       emptyTitle: "Driver profiles coming soon",
       emptyBody: "Our driver line-up will be introduced here.",
       emptyCta: "Discover the team",

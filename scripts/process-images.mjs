@@ -40,6 +40,7 @@ const JOBS = [
   { type: "car", crop: "car-square", out: "home/hero-square.webp" },
   { type: "car", crop: "car-tile", out: "racing/car-tile.webp" },
   { type: "driver", src: "driver.PNG", out: "drivers/driver-cutout" },
+  { type: "driverIntro", src: "drivers.gif", out: "drivers/intro" },
   { type: "logo", src: "bcracinglogo.png", out: "logo" },
   { type: "plate", src: "titlesponsor.jpg", out: "partners/ymc-plate.png" },
   { type: "plate", src: "fia.svg", out: "racing/fia-plate.png" }, // navy on white: keep its white plate
@@ -343,18 +344,24 @@ async function storyCovers() {
  * Every frame was reviewed: no royal imagery (see decisions.md, 2026-11-12).
  */
 async function video({ src, out }) {
-  const input = path.join(MEDIA, src);
+  // Grade mirrors GRADE.photo.
+  const grade = "eq=gamma=1.0:saturation=0.95,curves=all='0/0.039 0.5/0.5 1/1',colorbalance=rh=0.02:bh=-0.03,vignette=angle=PI/8";
+  await encodeVideo(path.join(MEDIA, src), out, grade);
+}
+
+/** MP4 (H.264) + WebM (VP9), no audio, native size. `vf` is an optional ffmpeg filter chain. */
+async function encodeVideo(input, out, vf) {
   const which = spawnSync("ffmpeg", ["-version"], { stdio: "ignore" });
   if (which.error || which.status !== 0) throw new Error("video: ffmpeg not found on PATH (brew install ffmpeg)");
-  const grade = "eq=gamma=1.0:saturation=0.95,curves=all='0/0.039 0.5/0.5 1/1',colorbalance=rh=0.02:bh=-0.03,vignette=angle=PI/8";
   await mkdir(path.join(OUT, path.dirname(out)), { recursive: true });
   const encodes = [
     [`${out}.mp4`, ["-c:v", "libx264", "-preset", "slow", "-crf", "28", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]],
-    [`${out}.webm`, ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "47", "-row-mt", "1"]],
+    [`${out}.webm`, ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "47", "-row-mt", "1", "-pix_fmt", "yuv420p"]],
   ];
   for (const [file, codec] of encodes) {
     const target = path.join(OUT, file);
-    const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", "-i", input, "-vf", grade, ...codec, "-an", target], {
+    const filter = vf ? ["-vf", vf] : [];
+    const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", "-i", input, ...filter, ...codec, "-an", target], {
       stdio: "inherit",
     });
     if (r.status !== 0) throw new Error(`video: ffmpeg failed for ${file}`);
@@ -362,7 +369,18 @@ async function video({ src, out }) {
   }
 }
 
-const HANDLERS = { car, photo, driver, logo, plate, onDark, og, video };
+/**
+ * /drivers intro: media/drivers.gif (5 MB) → ungraded MP4 + WebM, plus a still poster (first frame)
+ * that is the LCP image and the paused / reduced-motion state. Frames reviewed 2026-12-09: no royal imagery.
+ */
+async function driverIntro({ src, out }) {
+  const input = path.join(MEDIA, src);
+  await mkdir(path.join(OUT, path.dirname(out)), { recursive: true });
+  await sharp(input).webp({ quality: 85 }).toFile(path.join(OUT, `${out}-poster.webp`));
+  await encodeVideo(input, out);
+}
+
+const HANDLERS = { car, photo, driver, driverIntro, logo, plate, onDark, og, video };
 
 await rm(OUT, { recursive: true, force: true });
 for (const job of JOBS) await HANDLERS[job.type](job);
