@@ -29,3 +29,4 @@ Updated at the end of every session (`/wrap-session`). Keep it under one screen;
 - 2026-11-12 — Planning sessions in claude.ai: instructions/context/memory set up; design system aligned to the mockup; plan finalised for handoff.
 - 2026-11-12 — Claude Code session: Phases 0–7 built and verified; many layout/content changes requested live by Ronald.
 - 2026-11-12 — Codex: removed landing Journey summary stats; rebuilt `/racing` around the upcoming Thailand circuit/drift and Myanmar YMC programme. Lint/types and UI review at 375/768/1280/1920 pass; production build currently blocked by a local Turbopack port-binding restriction.
+- 2026-11-16 — Planned a separate 3D experience integration with explicit return navigation; no application changes. Await the actual viewer URL/repository and other-team edit access before implementation.
