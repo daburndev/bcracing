@@ -15,6 +15,7 @@ Owner: Ronald — full-stack dev; be direct, skip basics.
 - `docs/context/team.md` — facts with Confirmed / Observed / TBC status
 - `docs/context/assets.md` — media, safe crops, processing, image rules
 - `docs/design/ui-reference.png` — the approved look (desktop + mobile). Look at it before any UI work.
+- `docs/game/plan.md` — v1.1 web mini game ("Race at Buriram"): spec, phases G0–G5, asset/licensing rules. Read before any work under `/play` or `src/game/`.
 
 ## Commands
 - `npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck`
